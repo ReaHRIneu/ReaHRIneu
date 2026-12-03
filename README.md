@@ -1,6 +1,43 @@
-# ReaHRineu
+<p align="center">
+  <img src="./assets/banner.png" alt="ReaHRineu — Game Designer · System · Content · Data" width="100%">
+</p>
 
-[한국어](#한국어) · [English](#english)
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity_6-222222?style=flat-square&logo=unity&logoColor=white" alt="Unity 6">
+  <img src="https://img.shields.io/badge/C%23-5C2D91?style=flat-square&logo=csharp&logoColor=white" alt="C#">
+  <img src="https://img.shields.io/badge/Excel_VBA-217346?style=flat-square&logo=microsoftexcel&logoColor=white" alt="Excel VBA">
+  <a href="https://knctds135.itch.io"><img src="https://img.shields.io/badge/itch.io-FA5C5C?style=flat-square&logo=itchdotio&logoColor=white" alt="itch.io"></a>
+  <a href="mailto:knctds135@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail"></a>
+</p>
+
+<p align="center">
+  <a href="#한국어">한국어</a> · <a href="#english">English</a>
+</p>
+
+---
+
+## 🎮 작업물 · Works
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://knctds135.itch.io/shift-remote"><img src="./assets/shift-remote/cover.png" alt="SHIFT//REMOTE" width="100%"></a>
+      <h3><a href="./works/shift-remote/README.md">SHIFT//REMOTE</a></h3>
+      <sub>GitHub Game Off 2026 · 주제 / theme <b>SHIFT</b></sub><br>
+      <sub>원격 해킹 퍼즐 · Remote-hacking puzzle · 1인 / solo</sub><br><br>
+      <a href="https://knctds135.itch.io/shift-remote"><img src="https://img.shields.io/badge/▶_Play-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Play on itch.io"></a>
+      <a href="./works/shift-remote/SHIFT-REMOTE-web.zip"><img src="https://img.shields.io/badge/Web_Build-zip-211B35?style=for-the-badge" alt="Web build zip"></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://knctds135.itch.io/samsara-of-seven-emotions"><img src="./assets/samsara-of-seven-emotions/cover.jpg" alt="칠정윤회 · Samsara of Seven Emotions" width="100%"></a>
+      <h3><a href="./works/samsara-of-seven-emotions/README.md">칠정윤회 · Samsara of Seven Emotions</a></h3>
+      <sub>Official Unity Game Jam 2026</sub><br>
+      <sub>로그라이트 전략·퍼즐 · Roguelite strategy / puzzle · 1인 / solo</sub><br><br>
+      <a href="https://knctds135.itch.io/samsara-of-seven-emotions"><img src="https://img.shields.io/badge/▶_Play-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Play on itch.io"></a>
+      <a href="./works/samsara-of-seven-emotions/samsara-of-seven-emotions-web-v0.1.0-20261113b.zip"><img src="https://img.shields.io/badge/Web_Build-zip-211B35?style=for-the-badge" alt="Web build zip"></a>
+    </td>
+  </tr>
+</table>
 
 ---
 

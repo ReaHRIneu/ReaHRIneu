@@ -1,5 +1,9 @@
 # SHIFT//REMOTE
 
+![SHIFT//REMOTE](../../assets/shift-remote/cover.png)
+
+<a href="https://knctds135.itch.io/shift-remote"><img src="https://img.shields.io/badge/▶_Play-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Play on itch.io"></a>
+
 - **행사 / Event**: GitHub Game Off 2026 (주제 / theme: SHIFT)
 - **플레이 / Play**: https://knctds135.itch.io/shift-remote
 - **빌드 / Build**: [`SHIFT-REMOTE-web.zip`](./SHIFT-REMOTE-web.zip) — Web(WebGL2), itch.io 업로드본과 같은 파일 / same file as the itch.io upload
@@ -13,6 +17,12 @@
 ## English
 
 You are MUTE, an underground hacker who works jobs through a remote camera program. Your partner DASH walks through the building on their own. You can't move DASH — you can only bend the building around them. Hold **Shift** to turn a room into a blueprint, then push rooms, open doors and switch off cameras. Release Shift and every change snaps back. 11 requests in 3 chapters, English / Korean.
+
+## 스크린샷 / Screenshots
+
+| 의뢰 화면 / Request view | Shift — 설계도 / Blueprint |
+| --- | --- |
+| ![의뢰 화면 / Request view](../../assets/shift-remote/screenshot-floor.png) | ![설계도 화면 / Blueprint view](../../assets/shift-remote/screenshot-blueprint.png) |
 
 ## 조작 / Controls
 

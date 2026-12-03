@@ -4,6 +4,8 @@
 
 *품은 마음이 다음 생을 정한다. / The heart you carry decides your next life.*
 
+<a href="https://knctds135.itch.io/samsara-of-seven-emotions"><img src="https://img.shields.io/badge/▶_Play-itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="Play on itch.io"></a>
+
 - **행사 / Event**: Official Unity Game Jam 2026
 - **플레이 / Play**: https://knctds135.itch.io/samsara-of-seven-emotions
 - **빌드 / Build**: [`samsara-of-seven-emotions-web-v0.1.0-20261113b.zip`](./samsara-of-seven-emotions-web-v0.1.0-20261113b.zip) — Web(WebGL), itch.io 제출본과 같은 파일 / same file as the itch.io submission
@@ -27,6 +29,12 @@ A roguelite strategy and puzzle game about a soul judged by the Ten Kings of the
 - After a trial, an emotion may appear. Taking it brings you closer to rebirth, and its burden stays with you for the rest of the run.
 - Place relics on the seven stars of the Big Dipper. Spend luck on offerings and second draws.
 - Old Korean beliefs about numbers (3, 4, 7, 9) change the rules of the road.
+
+## 스크린샷 / Screenshots
+
+| 동료 선택 / Companions | 칠교 퍼즐 / Tangram | 전투 / Battle |
+| --- | --- | --- |
+| ![동료 선택 / Companions](../../assets/samsara-of-seven-emotions/screenshot-companions.jpg) | ![칠교 퍼즐 / Tangram](../../assets/samsara-of-seven-emotions/screenshot-tangram.jpg) | ![전투 / Battle](../../assets/samsara-of-seven-emotions/screenshot-battle.jpg) |
 
 ## 조작 / Controls
 
