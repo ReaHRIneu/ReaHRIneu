@@ -6,6 +6,8 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const site = JSON.parse(fs.readFileSync(path.join(root, 'content', 'site.json'), 'utf8'));
 const { profile, games } = site;
+// 자료가 있는 분류만 보여 준다
+const kinds = site.kinds.filter((k) => k.id === 'games' ? games.length : k.items.length);
 const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const each = (list, fn) => list.map(fn).join('\n');
 const facts = (rows) => `<dl class="facts">${each(rows, ([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`)}</dl>`;
@@ -17,9 +19,9 @@ const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self' https:
 function page(file, { title, desc, image, body, player }) {
   const up = '../'.repeat(file.split('/').length - 1);
   const here = (p) => (p === file ? ' aria-current="page"' : '');
-  const menu = each(site.categories.filter((c) => c.show), (c) => {
-    const sub = c.children === 'games'
-      ? `<ul>${each(games, (g) => `<li><a href="${up}works/${g.id}/index.html"${here(`works/${g.id}/index.html`)}>${e(g.title)}</a></li>`)}</ul>` : '';
+  const menu = each(site.categories, (c) => {
+    const sub = !c.children ? '' : `<ul>${each(kinds, (k) => `<li><a href="${up}works/index.html#${k.id}">${e(k.name)}</a>${k.id !== 'games' ? ''
+      : `<ul>${each(games, (g) => `<li><a href="${up}works/${g.id}/index.html"${here(`works/${g.id}/index.html`)}>${e(g.title)}</a></li>`)}</ul>`}</li>`)}</ul>`;
     return `<li><a href="${up}${c.page}"${here(c.page)}>${e(c.name)}</a>${sub}</li>`;
   });
   const html = `<!doctype html>
@@ -49,7 +51,8 @@ function page(file, { title, desc, image, body, player }) {
   <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="site-nav" id="site-nav" aria-label="카테고리"><ul>
 ${menu}
-  </ul></nav>
+  </ul>
+  <div class="side-contact">${each(site.contact, ([n, u]) => `<a href="${u}">${u.startsWith('mailto:') ? '이메일' : e(n)}</a>`)}</div></nav>
 </header>
 <div class="page">
 <main id="main">
@@ -68,6 +71,16 @@ ${body(up)}
   fs.writeFileSync(out, html);
 }
 
+const gameCard = (up) => (g) => `<article class="card">
+  <a class="cover" href="${up}works/${g.id}/index.html" tabindex="-1" aria-hidden="true"><img src="${up}assets/${g.id}/${g.cover}" alt="" width="630" height="500"></a>
+  <div class="card-body">
+    <p class="tags"><span>${e(g.genre)}</span><span>${e(g.meta[0][1])}</span></p>
+    <h3><a href="${up}works/${g.id}/index.html">${e(g.title)}</a></h3>
+    <p class="sub">${e(g.sub)}</p>
+    <p class="note">${e(g.meta[1][1])}</p>
+  </div>
+</article>`;
+
 // 메인: 브랜딩 → 소개 → 이력 → 작업물 요약
 page('index.html', {
   title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: 'assets/banner.png',
@@ -76,66 +89,81 @@ page('index.html', {
     <p class="role">${e(profile.role)}</p>
     <h1>${e(profile.name)}</h1>
     <p class="tagline">${e(profile.tagline)}</p>
+    <div class="actions"><a class="btn" href="works/index.html">작업물 보기</a><a class="btn line" href="#contact">연락하기</a></div>
   </div>
   <img class="mascot" src="assets/mascot.webp" alt="등불을 든 보라색 두건 마스코트" width="434" height="461">
 </section>
 <section class="split" id="about">
   <h2>소개</h2>
-  <div class="stack">${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div>
+  <div class="stack"><p class="lead">${e(profile.about[0])}</p>${each(profile.about.slice(1), (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div>
 </section>
 <section class="split" id="history">
   <h2>이력</h2>
   <ol class="history">${each(site.history, (h) => `<li><span class="when">${e(h.when)}</span><div><h3>${e(h.what)}</h3><p>${e(h.detail)}</p></div></li>`)}</ol>
 </section>
 <section id="works">
-  <h2>작업물</h2>
-  <div class="tiles">${each(games, (g) => `<a class="tile" href="works/${g.id}/index.html"><img src="assets/${g.id}/${g.cover}" alt="" width="630" height="500" loading="lazy"><h3>${e(g.title)}</h3><p>${e(g.sub)}</p></a>`)}</div>
+  <div class="head"><h2>작업물</h2><a class="text-link" href="works/index.html">작업물 전체 보기</a></div>
+  <div class="cards">${each(games, gameCard(''))}</div>
 </section>`,
 });
 
-page('games/index.html', {
-  title: `제작한 게임 · ${profile.name}`, desc: '브라우저에서 바로 플레이할 수 있는 게임과 설계 내용.', image: 'assets/banner.png',
-  body: (up) => `<h1>제작한 게임</h1>
-<div class="games">${each(games, (g) => `<article class="game">
-  <img src="${up}assets/${g.id}/${g.cover}" alt="${e(g.title)} 표지" width="630" height="500">
-  <div>
-    <h2>${e(g.title)}</h2>
-    <p>${e(g.sub)}</p>
-    ${facts([['제작', g.meta[0][1]], ['행사', g.event], ['장르', g.genre], ['도구', g.tools]])}
-    <ul class="points">${each(g.rules, (r) => `<li>${e(r[0])}</li>`)}</ul>
-    <div class="actions"><a class="btn" href="${up}works/${g.id}/index.html#play" aria-label="${e(g.title)} 플레이하기">플레이하기</a><a class="text-link" href="${up}works/${g.id}/index.html" aria-label="${e(g.title)} 설계 내용 보기">설계 내용 보기</a></div>
-  </div>
-</article>`)}</div>`,
+page('works/index.html', {
+  title: `작업물 · ${profile.name}`, desc: '브라우저에서 바로 플레이할 수 있는 게임과 설계 내용.', image: 'assets/banner.png',
+  body: (up) => `<div class="title"><h1>작업물</h1></div>
+${each(kinds, (k) => `<section class="kind" id="${k.id}">
+  <div class="kind-head"><h2>${e(k.name)}</h2><p>${e(k.desc)}</p></div>
+  ${k.id === 'games' ? each(games, (g) => `<article class="feature">
+    <a class="cover" href="${up}works/${g.id}/index.html" tabindex="-1" aria-hidden="true"><img src="${up}assets/${g.id}/${g.cover}" alt="" width="630" height="500"></a>
+    <div>
+      <p class="tags"><span>${e(g.genre)}</span><span>${e(g.meta[0][1])}</span><span>${e(g.tools)}</span></p>
+      <h3>${e(g.title)}</h3>
+      <p class="sub">${e(g.sub)}</p>
+      <ul class="points">${each(g.rules, (r) => `<li>${e(r[0])}</li>`)}</ul>
+      <p class="note">${e(g.event)}</p>
+      <div class="actions"><a class="btn" href="${up}works/${g.id}/index.html#play" aria-label="${e(g.title)} 플레이하기">플레이하기</a><a class="btn line" href="${up}works/${g.id}/index.html#rules" aria-label="${e(g.title)} 설계 내용 보기">설계 내용 보기</a></div>
+    </div>
+  </article>`)
+    : `<div class="cards">${each(k.items, (w) => `<article class="card"><a class="cover" href="${up}${w.href}" tabindex="-1" aria-hidden="true"><img src="${up}${w.image}" alt="${e(w.alt)}"></a><div class="card-body"><h3><a href="${up}${w.href}">${e(w.title)}</a></h3><p class="sub">${e(w.sub)}</p></div></article>`)}</div>`}
+</section>`)}`,
 });
 
-for (const g of games) {
+const size = (dir) => fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+const mb = (n) => Math.round(n / 1024 / 1024);
+games.forEach((g, i) => {
   const zip = path.join(root, 'works', g.id, g.build.zip);
-  const mb = Math.round(fs.statSync(zip).size / 1024 / 1024);
+  const load = mb(size(path.join(root, 'works', g.id, 'play', 'Build')));
+  const next = games[(i + 1) % games.length];
   page(`works/${g.id}/index.html`, {
     title: `${g.title} · ${profile.name}`, desc: `${g.sub}. ${g.event} 출품작의 핵심 규칙과 제작 방식.`, image: `assets/${g.id}/${g.cover}`, player: true,
-    body: (up) => `<div class="case-title"><h1>${e(g.title)}</h1><p>${e(g.sub)}</p></div>
+    body: (up) => `<div class="title">
+  <nav class="crumb" aria-label="현재 위치"><a href="../index.html">작업물</a><span aria-hidden="true">/</span><a href="../index.html#games">제작한 게임</a></nav>
+  <h1>${e(g.title)}</h1><p>${e(g.sub)}</p>
+</div>
 <section class="player" id="play" aria-label="${e(g.title)} 플레이">
   <div class="screen" data-src="play/index.html" data-title="${e(g.title)}">
     <img src="${up}assets/${g.id}/${g.poster}" alt="" width="1280" height="720">
-    <button class="btn start" type="button">게임 시작</button>
+    <div class="start-box"><button class="btn start" type="button">게임 시작</button><p>${load}MB를 내려받습니다</p></div>
   </div>
-  <div class="actions">
+  <p class="touch">${e(g.touch)}</p>
+  <div class="bar">
+    <dl class="keys">${each(g.controls, ([k, v]) => `<div><dt><kbd>${e(k)}</kbd></dt><dd>${e(v)}</dd></div>`)}</dl>
     <button class="btn line full" type="button" hidden>전체 화면</button>
-    <a class="btn line" href="${encodeURIComponent(g.build.zip)}" download>웹 빌드 파일 받기 (zip, ${mb}MB)</a>
-    <span class="note">${e(g.build.label)}</span>
   </div>
-  <p class="note">${e(g.note)} 받은 파일은 압축을 푼 뒤 웹 서버에서 열어야 실행됩니다.</p>
+  <p class="note">${e(g.note)}</p>
 </section>
 <dl class="meta">${each(g.meta, ([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`)}</dl>
 <div class="case-body">
   <section class="summary"><h2>요약</h2><ul class="points">${each(g.summary, (t) => `<li>${e(t)}</li>`)}</ul></section>
-  <nav class="toc" aria-label="이 페이지 목차"><a href="#rules">핵심 규칙</a><a href="#screens">화면</a><a href="#making">제작 방식</a></nav>
+  <nav class="toc" aria-label="이 페이지 목차"><a href="#rules">핵심 규칙</a><a href="#screens">화면</a><a href="#making">제작 방식</a><a href="#download">파일 받기</a></nav>
   <div class="detail">
-    <section id="rules"><h2>핵심 규칙</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3>${facts([['규칙', rule], ['플레이', playing]])}</article>`)}</div></section>
-    <section id="screens"><h2>화면</h2><div class="shots">${each(g.screens, ([f, alt, cap]) => `<figure><img class="shot" src="${up}assets/${g.id}/${f}" alt="${e(alt)}" width="1280" height="720" loading="lazy"><figcaption>${e(cap)}</figcaption></figure>`)}<p>${e(g.controls)}</p></div></section>
+    <section id="rules"><h2>핵심 규칙</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>규칙</dt><dd>${e(rule)}</dd></div><div class="result"><dt>플레이</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
+    <section id="screens"><h2>화면</h2><div class="shots">${each(g.screens, ([f, alt, cap]) => `<figure><a class="zoom" href="${up}assets/${g.id}/${f}" aria-label="${e(alt)} 크게 보기"><img src="${up}assets/${g.id}/${f}" alt="${e(alt)}" width="1280" height="720" loading="lazy"></a><figcaption>${e(cap)}</figcaption></figure>`)}</div></section>
     <section id="making"><h2>제작 방식</h2>${facts(g.making)}</section>
+    <section id="download"><h2>파일 받기</h2><div class="actions"><a class="btn line" href="${encodeURIComponent(g.build.zip)}" download>웹 빌드 파일 받기 (zip, ${mb(fs.statSync(zip).size)}MB)</a><span class="note">${e(g.build.label)}</span></div><p class="note">압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.</p></section>
   </div>
-</div>`,
+</div>
+<a class="next" href="../${next.id}/index.html"><img src="${up}assets/${next.id}/${next.cover}" alt="" width="630" height="500" loading="lazy"><span><small>다음 게임</small><strong>${e(next.title)}</strong>${e(next.sub)}</span></a>
+<dialog class="viewer" aria-label="화면 크게 보기"><button class="btn" type="button">닫기</button><img alt=""><p></p></dialog>`,
   });
-}
+});
 console.log(`페이지 ${2 + games.length}개 생성`);

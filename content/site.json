@@ -1,27 +1,14 @@
 {
   "siteUrl": "https://reahrineu.github.io/ReaHRIneu/",
-  "_categories": "왼쪽 목록에 나오는 순서. show를 false로 두면 숨는다. 자료가 생기면 page를 만들고 true로 바꾼다.",
   "categories": [
     {
       "name": "소개",
-      "page": "index.html",
-      "show": true
+      "page": "index.html"
     },
     {
-      "name": "제작한 게임",
-      "page": "games/index.html",
-      "show": true,
-      "children": "games"
-    },
-    {
-      "name": "기획 문서",
-      "page": "docs/index.html",
-      "show": false
-    },
-    {
-      "name": "게임 외 작업",
-      "page": "etc/index.html",
-      "show": false
+      "name": "작업물",
+      "page": "works/index.html",
+      "children": true
     }
   ],
   "profile": {
@@ -79,7 +66,7 @@
       "genre": "원격 해킹 퍼즐",
       "tools": "Unity 6, C#",
       "poster": "screenshot-blueprint.png",
-      "note": "키보드 전용 게임입니다. PC에서 플레이해 주세요.",
+      "note": "키보드 전용 게임입니다. 키가 반응하지 않으면 게임 화면을 한 번 누르세요.",
       "meta": [
         [
           "제작",
@@ -132,7 +119,28 @@
           "의뢰 화면. 왼쪽에 건물, 오른쪽에 목표와 별 등급을 배치했습니다."
         ]
       ],
-      "controls": "키보드 전용. 방향키로 방을 고르고 Shift와 방향키로 방을 밉니다.",
+      "controls": [
+        [
+          "방향키",
+          "방 고르기"
+        ],
+        [
+          "Shift 누르기",
+          "설계도로 전환"
+        ],
+        [
+          "Shift + 방향키",
+          "방 밀기"
+        ],
+        [
+          "W A S D",
+          "건물 둘러보기"
+        ],
+        [
+          "Esc",
+          "일시정지"
+        ]
+      ],
       "making": [
         [
           "직접 한 일",
@@ -147,7 +155,8 @@
       "build": {
         "zip": "SHIFT-REMOTE-web.zip",
         "label": "2026-11-29 빌드"
-      }
+      },
+      "touch": "이 게임은 키보드가 필요합니다. 휴대폰에서는 아래 규칙과 화면을 봐 주세요."
     },
     {
       "title": "칠정윤회",
@@ -157,7 +166,7 @@
       "genre": "로그라이트 전략·퍼즐",
       "tools": "Unity 6, C#",
       "poster": "screenshot-battle.jpg",
-      "note": "마우스로 플레이합니다. PC를 권장합니다.",
+      "note": "마우스로 플레이합니다. 한 판은 15–25분 정도입니다.",
       "meta": [
         [
           "제작",
@@ -215,7 +224,28 @@
           "전투. 주사위 합과 보정값을 결과까지 이어서 보여 줍니다."
         ]
       ],
-      "controls": "마우스로 고르고 퍼즐 조각을 끕니다. 전투 스킬은 숫자 키 1–4입니다.",
+      "controls": [
+        [
+          "마우스",
+          "선택, 퍼즐 조각 끌기"
+        ],
+        [
+          "1 – 4",
+          "전투 스킬"
+        ],
+        [
+          "휠 또는 Q / E",
+          "조각 회전"
+        ],
+        [
+          "F",
+          "조각 뒤집기"
+        ],
+        [
+          "Ctrl + Z",
+          "되돌리기"
+        ]
+      ],
       "making": [
         [
           "직접 한 일",
@@ -230,7 +260,28 @@
       "build": {
         "zip": "samsara-of-seven-emotions-web-v0.1.0-20261113b.zip",
         "label": "v0.1.0 · 2026-11-13 빌드"
-      }
+      },
+      "touch": "마우스에 맞춘 게임입니다. PC에서 플레이하는 것을 권장합니다."
+    }
+  ],
+  "_kinds": "작업물 분류. items에 자료를 넣으면 목록과 작업물 페이지에 나타나고, 비어 있으면 숨는다. items 형식: title, sub, image, alt, href, linkText",
+  "kinds": [
+    {
+      "id": "games",
+      "name": "제작한 게임",
+      "desc": "브라우저에서 바로 플레이할 수 있는 게임입니다."
+    },
+    {
+      "id": "docs",
+      "name": "기획 문서",
+      "desc": "규칙과 콘텐츠를 설계한 문서입니다.",
+      "items": []
+    },
+    {
+      "id": "etc",
+      "name": "게임 외 작업",
+      "desc": "QA, 도구, 개발 문서입니다.",
+      "items": []
     }
   ]
 }
