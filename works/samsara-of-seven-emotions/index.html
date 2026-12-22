@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>칠정윤회 · ReaHRineu</title>
 <meta name="description" content="품은 마음이 다음 생을 정한다. Official Unity Game Jam 2026 출품작의 핵심 규칙과 제작 방식.">
 <meta name="theme-color" content="#0b0a0f">
+<link rel="canonical" href="https://reahrineu.github.io/ReaHRIneu/works/samsara-of-seven-emotions/">
+<link rel="alternate" hreflang="ko" href="https://reahrineu.github.io/ReaHRIneu/works/samsara-of-seven-emotions/">
+<link rel="alternate" hreflang="en" href="https://reahrineu.github.io/ReaHRIneu/en/works/samsara-of-seven-emotions/">
+<link rel="alternate" hreflang="x-default" href="https://reahrineu.github.io/ReaHRIneu/en/works/samsara-of-seven-emotions/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://reahrineu.github.io/ReaHRIneu/works/samsara-of-seven-emotions/">
 <meta property="og:title" content="칠정윤회 · ReaHRineu">
 <meta property="og:description" content="품은 마음이 다음 생을 정한다. Official Unity Game Jam 2026 출품작의 핵심 규칙과 제작 방식.">
 <meta property="og:image" content="https://reahrineu.github.io/ReaHRIneu/assets/samsara-of-seven-emotions/cover.jpg">
@@ -23,7 +29,8 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="side">
   <a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="" width="48" height="48">ReaHRineu</a>
-  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="lang" href="../../en/works/samsara-of-seven-emotions/index.html" lang="en" hreflang="en">English</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" data-open="메뉴 열기" data-close="메뉴 닫기" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="site-nav" id="site-nav" aria-label="카테고리"><ul>
 <li><a href="../../index.html">소개</a></li>
 <li><a href="../../works/index.html">작업물</a><ul><li><a href="../../works/index.html#games">제작한 게임</a><ul><li><a href="../../works/shift-remote/index.html">SHIFT//REMOTE</a></li>
@@ -39,19 +46,22 @@
   <nav class="crumb" aria-label="현재 위치"><a href="../index.html">작업물</a><span aria-hidden="true">/</span><a href="../index.html#games">제작한 게임</a></nav>
   <h1>칠정윤회</h1><p>품은 마음이 다음 생을 정한다</p>
 </div>
-<section class="player" id="play" aria-label="칠정윤회 플레이">
-  <div class="screen" data-src="play/index.html" data-title="칠정윤회">
+<section class="player" id="play" aria-label="칠정윤회">
+  <div class="screen" data-src="../../works/samsara-of-seven-emotions/play/index.html" data-title="칠정윤회 게임 화면">
     <img src="../../assets/samsara-of-seven-emotions/screenshot-battle.jpg" alt="" width="1280" height="720">
     <div class="start-box"><button class="btn start" type="button">게임 시작</button><p>47MB를 내려받습니다</p></div>
   </div>
-  <p class="touch">마우스에 맞춘 게임입니다. PC에서 플레이하는 것을 권장합니다.</p>
+  <div class="pad pad-left"><button class="exit" type="button">나가기</button></div>
+  <div class="pad pad-right"><button type="button" data-key="KeyQ">왼쪽 회전</button><button type="button" data-key="KeyE">오른쪽 회전</button><button type="button" data-key="KeyF">뒤집기</button><button type="button" data-key="ControlLeft+KeyZ">되돌리기</button></div>
+  <p class="turn">휴대폰을 가로로 돌리면 게임 화면이 커집니다.</p>
+  <p class="touch">화면을 직접 눌러 플레이합니다. 퍼즐 조각의 회전, 뒤집기, 되돌리기는 함께 나오는 버튼으로 합니다. 휴대폰을 가로로 돌리면 게임 화면이 커집니다.</p>
   <div class="bar">
     <dl class="keys"><div><dt><kbd>마우스</kbd></dt><dd>선택, 퍼즐 조각 끌기</dd></div>
 <div><dt><kbd>1 – 4</kbd></dt><dd>전투 스킬</dd></div>
 <div><dt><kbd>휠 또는 Q / E</kbd></dt><dd>조각 회전</dd></div>
 <div><dt><kbd>F</kbd></dt><dd>조각 뒤집기</dd></div>
 <div><dt><kbd>Ctrl + Z</kbd></dt><dd>되돌리기</dd></div></dl>
-    <button class="btn line full" type="button" hidden>전체 화면</button>
+    <button class="btn line full" type="button" data-touch="이어서 플레이" hidden>전체 화면</button>
   </div>
   <p class="note">마우스로 플레이합니다. 한 판은 15–25분 정도입니다.</p>
 </section>
@@ -73,17 +83,18 @@
 <figure><a class="zoom" href="../../assets/samsara-of-seven-emotions/screenshot-tangram.jpg" aria-label="전투 화면 크게 보기"><img src="../../assets/samsara-of-seven-emotions/screenshot-tangram.jpg" alt="전투 화면" width="1280" height="720" loading="lazy"></a><figcaption>전투. 주사위 합과 보정값을 결과까지 이어서 보여 줍니다.</figcaption></figure></div></section>
     <section id="making"><h2>제작 방식</h2><dl class="facts"><dt>직접 한 일</dt><dd>기획, 규칙, 최종 결정, 테스트</dd>
 <dt>AI 활용</dt><dd>OpenAI: 캐릭터, 배경, UI 등 이미지. Codex와 Claude Code: 코드, 픽셀 UI, 이펙트 보조. 게임 글은 AI 초안을 직접 편집했습니다. 소리는 AI로 만들지 않았습니다.</dd></dl></section>
-    <section id="download"><h2>파일 받기</h2><div class="actions"><a class="btn line" href="samsara-of-seven-emotions-web-v0.1.0-20261113b.zip" download>웹 빌드 파일 받기 (zip, 47MB)</a><span class="note">v0.1.0 · 2026-11-13 빌드</span></div><p class="note">압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.</p></section>
+    <section id="download"><h2>파일 받기</h2><div class="actions"><a class="btn line" href="../../works/samsara-of-seven-emotions/samsara-of-seven-emotions-web-v0.1.0-20261113b.zip" download>웹 빌드 파일 받기 (zip, 47MB)</a><span class="note">v0.1.0 · 2026-11-13 빌드</span></div><p class="note">압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.</p></section>
   </div>
 </div>
 <a class="next" href="../shift-remote/index.html"><img src="../../assets/shift-remote/cover.png" alt="" width="630" height="500" loading="lazy"><span><small>다음 게임</small><strong>SHIFT//REMOTE</strong>조력자를 직접 움직일 수 없는 원격 해킹 퍼즐</span></a>
-<dialog class="viewer" aria-label="화면 크게 보기"><button class="btn" type="button">닫기</button><img alt=""><p></p></dialog>
+<dialog class="viewer" aria-label="화면 크게 보기"><button class="btn" type="button">닫기</button><div class="pan"><img alt=""></div><p></p></dialog>
 </main>
 <footer class="site-foot" id="contact">
   <h2>연락처</h2>
   <a href="mailto:knctds135@gmail.com">knctds135@gmail.com</a>
 <a href="https://knctds135.itch.io">itch.io</a>
 <a href="https://github.com/ReaHRIneu/ReaHRIneu">GitHub</a>
+  <span class="soon">SNS (주소 준비 중)</span>
 </footer>
 </div>
 </body>

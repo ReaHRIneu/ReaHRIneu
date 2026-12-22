@@ -1,0 +1,357 @@
+{
+  "_doc": "영문. content/site.json 위에 덮어쓴다. games와 kinds는 id로 맞추고, 나머지 목록은 통째로 바꾼다.",
+  "categories": [
+    {
+      "name": "About",
+      "page": "index.html"
+    },
+    {
+      "name": "Works",
+      "page": "works/index.html",
+      "children": true
+    }
+  ],
+  "profile": {
+    "role": "Game Designer, Systems & Content",
+    "tagline": "Turning emotions and experiences into games",
+    "about": [
+      "I design play experiences through rules and numbers. I start from a clear design intent, then build the game myself to check whether that intent holds up in actual play.",
+      "I made both games here solo, from design through Unity implementation to a released web build. I used generative AI for code and images, and each game page lists where."
+    ],
+    "facts": [
+      [
+        "Focus",
+        "Systems, content, data"
+      ],
+      [
+        "Tools",
+        "Unity 6, C#, Excel VBA"
+      ]
+    ]
+  },
+  "history": [
+    {
+      "when": "Nov 2026",
+      "what": "GitHub Game Off 2026",
+      "detail": "Entered SHIFT//REMOTE, made solo"
+    },
+    {
+      "when": "Nov 2026",
+      "what": "Official Unity Game Jam 2026",
+      "detail": "Entered Samsara of Seven Emotions, made solo"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "games",
+      "name": "Games",
+      "desc": "Play them right here in your browser."
+    },
+    {
+      "id": "docs",
+      "name": "Design documents",
+      "desc": "Documents on rules and content design."
+    },
+    {
+      "id": "etc",
+      "name": "Other work",
+      "desc": "QA, tools and development documents."
+    }
+  ],
+  "ui": {
+    "build": "Build {}",
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "categories": "Categories",
+    "email": "Email",
+    "contact": "Contact",
+    "about": "About",
+    "history": "History",
+    "works": "Works",
+    "allWorks": "See all works",
+    "seeWorks": "See my works",
+    "getInTouch": "Get in touch",
+    "mascot": "Mascot in a purple hood holding a lantern",
+    "worksDesc": "Games you can play in the browser, with the design behind them.",
+    "play": "Play",
+    "design": "Read the design",
+    "crumb": "Breadcrumb",
+    "start": "Start game",
+    "load": "Downloads {} MB",
+    "full": "Full screen",
+    "resume": "Resume game",
+    "exit": "Exit",
+    "turn": "Turn your phone sideways for a larger view.",
+    "frame": "{} game window",
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right",
+    "summary": "Summary",
+    "toc": "On this page",
+    "rules": "Core rules",
+    "rule": "Rule",
+    "result": "In play",
+    "screens": "Screens",
+    "zoom": "Enlarge {}",
+    "making": "How it was made",
+    "download": "Download",
+    "zip": "Download web build (zip, {} MB)",
+    "zipNote": "Unzip it and open it through a web server to run it. To play right away, use Start game above.",
+    "next": "Next game",
+    "viewer": "Enlarged screenshot",
+    "close": "Close",
+    "caseDesc": "{sub}. Core rules and process behind this {event} entry.",
+    "soon": "coming soon",
+    "social": "Social media"
+  },
+  "games": [
+    {
+      "id": "shift-remote",
+      "sub": "A remote-hacking puzzle where you can't move your partner",
+      "event": "GitHub Game Off 2026 (theme: SHIFT)",
+      "genre": "Remote-hacking puzzle",
+      "note": "Keyboard only. If the keys don't respond, click the game once.",
+      "meta": [
+        [
+          "Team",
+          "Solo"
+        ],
+        [
+          "Event",
+          "GitHub Game Off 2026"
+        ],
+        [
+          "Size",
+          "3 chapters, 11 requests"
+        ],
+        [
+          "Languages",
+          "English, Korean"
+        ]
+      ],
+      "summary": [
+        "You change the building instead of moving your partner, DASH.",
+        "Rooms change only while you hold Shift. Release it and everything snaps back.",
+        "11 requests across 3 chapters."
+      ],
+      "rules": [
+        [
+          "A partner you don't control",
+          "DASH walks on their own",
+          "You predict the route and change the building ahead of DASH"
+        ],
+        [
+          "Changes last only while you hold",
+          "Hold Shift to push rooms, open doors and switch off cameras. Release it and every change snaps back",
+          "When to hold and when to let go becomes the solution"
+        ],
+        [
+          "TRACE rises with every action",
+          "Each action raises your trace level, and at 100 you are caught",
+          "You look for solutions that take fewer actions"
+        ]
+      ],
+      "screens": [
+        [
+          "screenshot-blueprint.png",
+          "blueprint view",
+          "Blueprint view. It shows how much TRACE a push costs and how long until DASH moves."
+        ],
+        [
+          "screenshot-floor.png",
+          "request view",
+          "Request view. The building is on the left, with goals and star rating on the right."
+        ]
+      ],
+      "controls": [
+        [
+          "Arrow keys",
+          "Aim at a room"
+        ],
+        [
+          "Hold Shift",
+          "Turn it into a blueprint"
+        ],
+        [
+          "Shift + arrow",
+          "Push the room"
+        ],
+        [
+          "W A S D",
+          "Look around"
+        ],
+        [
+          "Esc",
+          "Pause"
+        ]
+      ],
+      "making": [
+        [
+          "My part",
+          "Design decisions, review, playtesting"
+        ],
+        [
+          "AI use",
+          "Claude Code: most of the code, music (written as code), room art rules, draft dialogue. PixelLab: characters and main menu image. Sound effects are not AI-generated."
+        ]
+      ],
+      "touch": "Control buttons appear when the game starts. Hold SHIFT and press a direction to push a room.",
+      "pad": {
+        "dpad": true,
+        "left": [
+          [
+            "1",
+            "Digit1"
+          ],
+          [
+            "2",
+            "Digit2"
+          ],
+          [
+            "3",
+            "Digit3"
+          ]
+        ],
+        "right": [
+          [
+            "Pause",
+            "Escape"
+          ],
+          [
+            "Look",
+            "look"
+          ],
+          [
+            "OK",
+            "Enter"
+          ],
+          [
+            "SHIFT",
+            "ShiftLeft"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "samsara-of-seven-emotions",
+      "title": "Samsara of Seven Emotions",
+      "sub": "The heart you carry decides your next life",
+      "genre": "Roguelite strategy and puzzle",
+      "note": "Played with the mouse. A run takes about 15–25 minutes.",
+      "meta": [
+        [
+          "Team",
+          "Solo"
+        ],
+        [
+          "Event",
+          "Official Unity Game Jam 2026"
+        ],
+        [
+          "Play time",
+          "15–25 min per run"
+        ],
+        [
+          "Languages",
+          "English, Korean"
+        ]
+      ],
+      "summary": [
+        "A roguelite about a soul judged by the Ten Kings of the underworld.",
+        "Nine trials alternate between battles and tangram puzzles.",
+        "Hold all seven emotions and you are reborn as a human."
+      ],
+      "rules": [
+        [
+          "Emotions are both reward and burden",
+          "Taking an emotion brings rebirth closer, but its burden stays for the rest of the run",
+          "You decide at each trial whether to take it or refuse"
+        ],
+        [
+          "Battles and puzzles alternate",
+          "Odd trials are dice battles and even trials are tangram puzzles",
+          "One run asks you to solve two different kinds of problems"
+        ],
+        [
+          "Relics and luck",
+          "Place relics on the seven stars of the Big Dipper, and spend luck on offerings and second draws",
+          "You choose where limited slots and luck should go"
+        ]
+      ],
+      "screens": [
+        [
+          "screenshot-battle.jpg",
+          "round setup",
+          "Round setup. It previews the emotion on offer, its condition, and the burden that lasts the whole run."
+        ],
+        [
+          "screenshot-companions.jpg",
+          "companion choice",
+          "Companion choice. Pick one of three: offense, defense or fortune."
+        ],
+        [
+          "screenshot-tangram.jpg",
+          "battle",
+          "Battle. The dice total and modifiers lead straight into the result."
+        ]
+      ],
+      "controls": [
+        [
+          "Mouse",
+          "Choose, drag puzzle pieces"
+        ],
+        [
+          "1 – 4",
+          "Battle skills"
+        ],
+        [
+          "Wheel or Q / E",
+          "Rotate piece"
+        ],
+        [
+          "F",
+          "Flip piece"
+        ],
+        [
+          "Ctrl + Z",
+          "Undo"
+        ]
+      ],
+      "making": [
+        [
+          "My part",
+          "Design, rules, final decisions, testing"
+        ],
+        [
+          "AI use",
+          "OpenAI: images for characters, backgrounds and UI. Codex and Claude Code: help with code, pixel UI and effects. I edited the in-game text from AI drafts. Sound is not AI-generated."
+        ]
+      ],
+      "touch": "Tap the game directly. Buttons beside it rotate, flip and undo puzzle pieces.",
+      "pad": {
+        "dpad": false,
+        "left": [],
+        "right": [
+          [
+            "Rotate left",
+            "KeyQ"
+          ],
+          [
+            "Rotate right",
+            "KeyE"
+          ],
+          [
+            "Flip",
+            "KeyF"
+          ],
+          [
+            "Undo",
+            "ControlLeft+KeyZ"
+          ]
+        ]
+      }
+    }
+  ]
+}

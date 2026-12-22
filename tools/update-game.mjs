@@ -1,6 +1,6 @@
 // 게임 웹 빌드 갱신: 실행 파일(play/), 내려받기 zip, 상세 페이지의 버전 표시를 함께 바꾼다.
 // 사용법: node tools/update-game.mjs <works 폴더 이름> <웹 빌드 zip 경로> <버전 표시>
-// 예:     node tools/update-game.mjs shift-remote D:/builds/SHIFT-REMOTE-web.zip "2026-11-29 빌드"
+// 예:     node tools/update-game.mjs shift-remote D:/builds/SHIFT-REMOTE-web.zip "2026-11-29"
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

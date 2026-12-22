@@ -4,7 +4,7 @@ const nav = document.querySelector('.site-nav');
 const setOpen = (open) => {
   nav.classList.toggle('open', open);
   button.setAttribute('aria-expanded', String(open));
-  button.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  button.setAttribute('aria-label', open ? button.dataset.close : button.dataset.open);
 };
 button.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });

@@ -1,4 +1,5 @@
 {
+  "_doc": "한국어 원본. 영문은 content/site.en.json에 같은 위치로 적는다. 영문에 한글이 남으면 생성이 멈춘다.",
   "siteUrl": "https://reahrineu.github.io/ReaHRIneu/",
   "categories": [
     {
@@ -55,6 +56,13 @@
     [
       "GitHub",
       "https://github.com/ReaHRIneu/ReaHRIneu"
+    ]
+  ],
+  "_social": "개인 SNS: [이름, 주소]. 여러 개를 적을 수 있다. 주소가 비어 있으면 「주소 준비 중」으로 표시하고, 적으면 모든 페이지에 링크가 생긴다",
+  "social": [
+    [
+      "SNS",
+      ""
     ]
   ],
   "games": [
@@ -154,9 +162,45 @@
       "id": "shift-remote",
       "build": {
         "zip": "SHIFT-REMOTE-web.zip",
-        "label": "2026-11-29 빌드"
+        "label": "2026-11-29"
       },
-      "touch": "이 게임은 키보드가 필요합니다. 휴대폰에서는 아래 규칙과 화면을 봐 주세요."
+      "touch": "게임을 시작하면 조작 버튼이 함께 나옵니다. SHIFT를 누른 채로 방향 버튼을 누르면 방이 밀립니다.",
+      "_pad": "휴대폰 조작 버튼: [표시, 키]. look은 방향 버튼을 WASD로 바꾸는 전환 버튼",
+      "pad": {
+        "dpad": true,
+        "left": [
+          [
+            "1",
+            "Digit1"
+          ],
+          [
+            "2",
+            "Digit2"
+          ],
+          [
+            "3",
+            "Digit3"
+          ]
+        ],
+        "right": [
+          [
+            "일시정지",
+            "Escape"
+          ],
+          [
+            "둘러보기",
+            "look"
+          ],
+          [
+            "확인",
+            "Enter"
+          ],
+          [
+            "SHIFT",
+            "ShiftLeft"
+          ]
+        ]
+      }
     },
     {
       "title": "칠정윤회",
@@ -259,9 +303,31 @@
       "id": "samsara-of-seven-emotions",
       "build": {
         "zip": "samsara-of-seven-emotions-web-v0.1.0-20261113b.zip",
-        "label": "v0.1.0 · 2026-11-13 빌드"
+        "label": "v0.1.0 · 2026-11-13"
       },
-      "touch": "마우스에 맞춘 게임입니다. PC에서 플레이하는 것을 권장합니다."
+      "touch": "화면을 직접 눌러 플레이합니다. 퍼즐 조각의 회전, 뒤집기, 되돌리기는 함께 나오는 버튼으로 합니다.",
+      "pad": {
+        "dpad": false,
+        "left": [],
+        "right": [
+          [
+            "왼쪽 회전",
+            "KeyQ"
+          ],
+          [
+            "오른쪽 회전",
+            "KeyE"
+          ],
+          [
+            "뒤집기",
+            "KeyF"
+          ],
+          [
+            "되돌리기",
+            "ControlLeft+KeyZ"
+          ]
+        ]
+      }
     }
   ],
   "_kinds": "작업물 분류. items에 자료를 넣으면 목록과 작업물 페이지에 나타나고, 비어 있으면 숨는다. items 형식: title, sub, image, alt, href, linkText",
@@ -283,5 +349,53 @@
       "desc": "QA, 도구, 개발 문서입니다.",
       "items": []
     }
-  ]
+  ],
+  "ui": {
+    "build": "{} 빌드",
+    "skip": "본문으로 건너뛰기",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기",
+    "categories": "카테고리",
+    "email": "이메일",
+    "contact": "연락처",
+    "about": "소개",
+    "history": "이력",
+    "works": "작업물",
+    "allWorks": "작업물 전체 보기",
+    "seeWorks": "작업물 보기",
+    "getInTouch": "연락하기",
+    "mascot": "등불을 든 보라색 두건 마스코트",
+    "worksDesc": "브라우저에서 바로 플레이할 수 있는 게임과 설계 내용.",
+    "play": "플레이하기",
+    "design": "설계 내용 보기",
+    "crumb": "현재 위치",
+    "start": "게임 시작",
+    "load": "{}MB를 내려받습니다",
+    "full": "전체 화면",
+    "resume": "이어서 플레이",
+    "exit": "나가기",
+    "turn": "휴대폰을 가로로 돌리면 게임 화면이 커집니다.",
+    "frame": "{} 게임 화면",
+    "up": "위",
+    "down": "아래",
+    "left": "왼쪽",
+    "right": "오른쪽",
+    "summary": "요약",
+    "toc": "이 페이지 목차",
+    "rules": "핵심 규칙",
+    "rule": "규칙",
+    "result": "플레이",
+    "screens": "화면",
+    "zoom": "{} 크게 보기",
+    "making": "제작 방식",
+    "download": "파일 받기",
+    "zip": "웹 빌드 파일 받기 (zip, {}MB)",
+    "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.",
+    "next": "다음 게임",
+    "viewer": "화면 크게 보기",
+    "close": "닫기",
+    "caseDesc": "{sub}. {event} 출품작의 핵심 규칙과 제작 방식.",
+    "soon": "주소 준비 중",
+    "social": "SNS"
+  }
 }
