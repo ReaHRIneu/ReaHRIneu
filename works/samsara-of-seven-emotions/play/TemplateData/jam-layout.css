@@ -1,0 +1,70 @@
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+#unity-container,
+#unity-container.unity-desktop,
+#unity-container.unity-mobile {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+#unity-fullscreen-container,
+.unity-mobile #unity-fullscreen-container {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+#unity-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+#unity-footer,
+#unity-logo,
+#unity-logo-title-footer,
+#unity-build-title {
+  display: none !important;
+}
+/* 2026-11-10: 화면 위 전체 화면 버튼은 게임 UI(오른쪽 아래 「계속」·버전 문구)를 가려서 숨긴다.
+   전체 화면은 게임 안 환경설정(W-038)과 itch.io 페이지의 전체 화면 버튼으로 연다. */
+#unity-fullscreen-button {
+  display: none !important;
+}
+#unity-loading-container { z-index: 10; }
+#unity-loading-bar { background: #0c1830; padding: 14px; border: 1px solid #c9a646; }
+#unity-progress-bar-empty { background-color: #283650; background-image: none; }
+#unity-progress-bar-full { background-color: #c9a646; background-image: none; }
+#unity-warning { z-index: 30; }
+/* W-050 웹 첫 로딩 화면: 게임 분위기의 덮개. 진행 값은 Unity 기본 진행 막대를 따른다. */
+html, body { background: #0b1530; }
+#jam-loading {
+  position: fixed; inset: 0; z-index: 25;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #0b1530; color: #f5f1e1;
+  font-family: "Courier New", "DungGeunMo", monospace;
+  transition: opacity 0.35s ease-out;
+}
+#jam-loading.jam-done { opacity: 0; pointer-events: none; }
+#jam-loading .jam-stars { position: relative; width: 260px; height: 70px; margin-bottom: 18px; }
+#jam-loading .jam-stars i {
+  position: absolute; width: 6px; height: 6px; background: #f5dc8c;
+  animation: jam-twinkle 1.6s steps(4) infinite;
+}
+#jam-loading .jam-title { font-size: clamp(22px, 4.2vw, 40px); font-weight: bold; letter-spacing: 3px; text-align: center; padding: 0 16px; }
+#jam-loading .jam-sub { margin-top: 8px; font-size: 18px; color: #e4b94f; }
+#jam-loading .jam-bar { margin-top: 28px; width: 320px; height: 16px; background: #283650; border: 2px solid #c9a646; padding: 2px; box-sizing: content-box; }
+#jam-loading .jam-fill { width: 0; height: 100%; background: #c9a646; }
+#jam-loading .jam-msg { margin-top: 12px; font-size: 14px; color: #96a0af; }
+@keyframes jam-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  #jam-loading .jam-stars i { animation: none; }
+  #jam-loading { transition: none; }
+}

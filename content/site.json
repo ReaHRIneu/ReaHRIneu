@@ -1,0 +1,236 @@
+{
+  "siteUrl": "https://reahrineu.github.io/ReaHRIneu/",
+  "_categories": "왼쪽 목록에 나오는 순서. show를 false로 두면 숨는다. 자료가 생기면 page를 만들고 true로 바꾼다.",
+  "categories": [
+    {
+      "name": "소개",
+      "page": "index.html",
+      "show": true
+    },
+    {
+      "name": "제작한 게임",
+      "page": "games/index.html",
+      "show": true,
+      "children": "games"
+    },
+    {
+      "name": "기획 문서",
+      "page": "docs/index.html",
+      "show": false
+    },
+    {
+      "name": "게임 외 작업",
+      "page": "etc/index.html",
+      "show": false
+    }
+  ],
+  "profile": {
+    "name": "ReaHRineu",
+    "role": "시스템·콘텐츠 게임 기획자",
+    "tagline": "다양한 감정과 경험을 게임으로 풀어내는 창작자",
+    "about": [
+      "규칙과 수치로 플레이 경험을 설계합니다. 기획 의도를 먼저 정하고, 그 의도가 실제 플레이에서 살아 있는지 직접 만들어 확인합니다.",
+      "공개한 두 게임은 기획부터 Unity 구현, 웹 빌드 출시까지 1인으로 진행했습니다. 코드와 이미지 제작에는 생성형 AI를 활용했고, 내역은 각 게임 페이지에 밝혔습니다."
+    ],
+    "facts": [
+      [
+        "분야",
+        "시스템, 콘텐츠, 데이터"
+      ],
+      [
+        "도구",
+        "Unity 6, C#, Excel VBA"
+      ]
+    ]
+  },
+  "_history": "공개 확인을 마친 이력만 적는다. 이 파일도 공개된다.",
+  "history": [
+    {
+      "when": "2026.11",
+      "what": "GitHub Game Off 2026",
+      "detail": "SHIFT//REMOTE 출품, 1인 제작"
+    },
+    {
+      "when": "2026.11",
+      "what": "Official Unity Game Jam 2026",
+      "detail": "칠정윤회 출품, 1인 제작"
+    }
+  ],
+  "contact": [
+    [
+      "knctds135@gmail.com",
+      "mailto:knctds135@gmail.com"
+    ],
+    [
+      "itch.io",
+      "https://knctds135.itch.io"
+    ],
+    [
+      "GitHub",
+      "https://github.com/ReaHRIneu/ReaHRIneu"
+    ]
+  ],
+  "games": [
+    {
+      "title": "SHIFT//REMOTE",
+      "sub": "조력자를 직접 움직일 수 없는 원격 해킹 퍼즐",
+      "cover": "cover.png",
+      "event": "GitHub Game Off 2026 (주제 SHIFT)",
+      "genre": "원격 해킹 퍼즐",
+      "tools": "Unity 6, C#",
+      "poster": "screenshot-blueprint.png",
+      "note": "키보드 전용 게임입니다. PC에서 플레이해 주세요.",
+      "meta": [
+        [
+          "제작",
+          "1인 제작"
+        ],
+        [
+          "행사",
+          "GitHub Game Off 2026"
+        ],
+        [
+          "규모",
+          "3개 챕터, 11개 의뢰"
+        ],
+        [
+          "언어",
+          "한국어, 영어"
+        ]
+      ],
+      "summary": [
+        "플레이어는 조력자 DASH 대신 건물을 바꿉니다.",
+        "Shift를 누르는 동안만 방이 바뀌고, 손을 떼면 원래대로 돌아갑니다.",
+        "3개 챕터, 11개 의뢰로 구성했습니다."
+      ],
+      "rules": [
+        [
+          "직접 조작하지 않는 조력자",
+          "DASH는 스스로 걸어간다",
+          "이동 경로를 예측하고 건물을 먼저 바꿔야 한다"
+        ],
+        [
+          "누르는 동안만 유지되는 변경",
+          "Shift로 방을 밀고, 문을 열고, 카메라를 끈다. 손을 떼면 모두 되돌아간다",
+          "언제 누르고 언제 놓을지가 풀이가 된다"
+        ],
+        [
+          "행동마다 오르는 TRACE",
+          "행동할 때마다 추적 수치가 오르고, 100이 되면 발각된다",
+          "적은 행동으로 푸는 방법을 찾게 된다"
+        ]
+      ],
+      "screens": [
+        [
+          "screenshot-blueprint.png",
+          "설계도 화면",
+          "설계도 화면. 방을 옮기면 오르는 TRACE와 DASH가 움직이기까지 남은 시간을 함께 보여 줍니다."
+        ],
+        [
+          "screenshot-floor.png",
+          "의뢰 화면",
+          "의뢰 화면. 왼쪽에 건물, 오른쪽에 목표와 별 등급을 배치했습니다."
+        ]
+      ],
+      "controls": "키보드 전용. 방향키로 방을 고르고 Shift와 방향키로 방을 밉니다.",
+      "making": [
+        [
+          "직접 한 일",
+          "기획 결정, 검토, 플레이테스트"
+        ],
+        [
+          "AI 활용",
+          "Claude Code: 코드 대부분, 음악(코드로 작성), 방 그림 제작 규칙, 대사 초안. PixelLab: 캐릭터와 메인 메뉴 이미지. 효과음은 AI로 만들지 않았습니다."
+        ]
+      ],
+      "id": "shift-remote",
+      "build": {
+        "zip": "SHIFT-REMOTE-web.zip",
+        "label": "2026-11-29 빌드"
+      }
+    },
+    {
+      "title": "칠정윤회",
+      "sub": "품은 마음이 다음 생을 정한다",
+      "cover": "cover.jpg",
+      "event": "Official Unity Game Jam 2026",
+      "genre": "로그라이트 전략·퍼즐",
+      "tools": "Unity 6, C#",
+      "poster": "screenshot-battle.jpg",
+      "note": "마우스로 플레이합니다. PC를 권장합니다.",
+      "meta": [
+        [
+          "제작",
+          "1인 제작"
+        ],
+        [
+          "행사",
+          "Official Unity Game Jam 2026"
+        ],
+        [
+          "플레이 시간",
+          "한 판 15–25분"
+        ],
+        [
+          "언어",
+          "한국어, 영어"
+        ]
+      ],
+      "summary": [
+        "저승길에 이른 영혼이 시왕의 심판을 받는 로그라이트입니다.",
+        "아홉 번의 시련에서 전투와 칠교 퍼즐이 번갈아 나옵니다.",
+        "일곱 감정을 모두 품으면 사람으로 환생합니다."
+      ],
+      "rules": [
+        [
+          "감정은 보상이자 부담",
+          "감정을 받으면 환생에 가까워지지만, 부담이 남은 여정 내내 따라온다",
+          "받을지 거절할지 시련마다 판단한다"
+        ],
+        [
+          "전투와 퍼즐의 교차",
+          "홀수 시련은 주사위 전투, 짝수 시련은 칠교 퍼즐이다",
+          "한 판 안에서 서로 다른 두 가지 문제를 푼다"
+        ],
+        [
+          "유물과 운",
+          "북두칠성 일곱 자리에 유물을 놓고, 운을 공물과 다시 뽑기에 쓴다",
+          "한정된 자리와 운을 어디에 쓸지 고른다"
+        ]
+      ],
+      "screens": [
+        [
+          "screenshot-battle.jpg",
+          "라운드 준비 화면",
+          "라운드 준비 화면. 얻을 수 있는 감정, 조건, 판 끝까지 이어질 제약을 미리 보여 줍니다."
+        ],
+        [
+          "screenshot-companions.jpg",
+          "동료 선택 화면",
+          "동료 선택. 공격형, 방어형, 행운형 중 한 명을 고릅니다."
+        ],
+        [
+          "screenshot-tangram.jpg",
+          "전투 화면",
+          "전투. 주사위 합과 보정값을 결과까지 이어서 보여 줍니다."
+        ]
+      ],
+      "controls": "마우스로 고르고 퍼즐 조각을 끕니다. 전투 스킬은 숫자 키 1–4입니다.",
+      "making": [
+        [
+          "직접 한 일",
+          "기획, 규칙, 최종 결정, 테스트"
+        ],
+        [
+          "AI 활용",
+          "OpenAI: 캐릭터, 배경, UI 등 이미지. Codex와 Claude Code: 코드, 픽셀 UI, 이펙트 보조. 게임 글은 AI 초안을 직접 편집했습니다. 소리는 AI로 만들지 않았습니다."
+        ]
+      ],
+      "id": "samsara-of-seven-emotions",
+      "build": {
+        "zip": "samsara-of-seven-emotions-web-v0.1.0-20261113b.zip",
+        "label": "v0.1.0 · 2026-11-13 빌드"
+      }
+    }
+  ]
+}

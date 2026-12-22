@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHIFT//REMOTE · ReaHRineu</title>
+<meta name="description" content="조력자를 직접 움직일 수 없는 원격 해킹 퍼즐. GitHub Game Off 2026 (주제 SHIFT) 출품작의 핵심 규칙과 제작 방식.">
+<meta name="theme-color" content="#0b0a0f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SHIFT//REMOTE · ReaHRineu">
+<meta property="og:description" content="조력자를 직접 움직일 수 없는 원격 해킹 퍼즐. GitHub Game Off 2026 (주제 SHIFT) 출품작의 핵심 규칙과 제작 방식.">
+<meta property="og:image" content="https://reahrineu.github.io/ReaHRIneu/assets/shift-remote/cover.png">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/player.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="side">
+  <a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="" width="48" height="48">ReaHRineu</a>
+  <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="site-nav" id="site-nav" aria-label="카테고리"><ul>
+<li><a href="../../index.html">소개</a></li>
+<li><a href="../../games/index.html">제작한 게임</a><ul><li><a href="../../works/shift-remote/index.html" aria-current="page">SHIFT//REMOTE</a></li>
+<li><a href="../../works/samsara-of-seven-emotions/index.html">칠정윤회</a></li></ul></li>
+  </ul></nav>
+</header>
+<div class="page">
+<main id="main">
+<div class="case-title"><h1>SHIFT//REMOTE</h1><p>조력자를 직접 움직일 수 없는 원격 해킹 퍼즐</p></div>
+<section class="player" id="play" aria-label="SHIFT//REMOTE 플레이">
+  <div class="screen" data-src="play/index.html" data-title="SHIFT//REMOTE">
+    <img src="../../assets/shift-remote/screenshot-blueprint.png" alt="" width="1280" height="720">
+    <button class="btn start" type="button">게임 시작</button>
+  </div>
+  <div class="actions">
+    <button class="btn line full" type="button" hidden>전체 화면</button>
+    <a class="btn line" href="SHIFT-REMOTE-web.zip" download>웹 빌드 파일 받기 (zip, 18MB)</a>
+    <span class="note">2026-11-29 빌드</span>
+  </div>
+  <p class="note">키보드 전용 게임입니다. PC에서 플레이해 주세요. 받은 파일은 압축을 푼 뒤 웹 서버에서 열어야 실행됩니다.</p>
+</section>
+<dl class="meta"><div><dt>제작</dt><dd>1인 제작</dd></div>
+<div><dt>행사</dt><dd>GitHub Game Off 2026</dd></div>
+<div><dt>규모</dt><dd>3개 챕터, 11개 의뢰</dd></div>
+<div><dt>언어</dt><dd>한국어, 영어</dd></div></dl>
+<div class="case-body">
+  <section class="summary"><h2>요약</h2><ul class="points"><li>플레이어는 조력자 DASH 대신 건물을 바꿉니다.</li>
+<li>Shift를 누르는 동안만 방이 바뀌고, 손을 떼면 원래대로 돌아갑니다.</li>
+<li>3개 챕터, 11개 의뢰로 구성했습니다.</li></ul></section>
+  <nav class="toc" aria-label="이 페이지 목차"><a href="#rules">핵심 규칙</a><a href="#screens">화면</a><a href="#making">제작 방식</a></nav>
+  <div class="detail">
+    <section id="rules"><h2>핵심 규칙</h2><div class="rules"><article><h3>직접 조작하지 않는 조력자</h3><dl class="facts"><dt>규칙</dt><dd>DASH는 스스로 걸어간다</dd>
+<dt>플레이</dt><dd>이동 경로를 예측하고 건물을 먼저 바꿔야 한다</dd></dl></article>
+<article><h3>누르는 동안만 유지되는 변경</h3><dl class="facts"><dt>규칙</dt><dd>Shift로 방을 밀고, 문을 열고, 카메라를 끈다. 손을 떼면 모두 되돌아간다</dd>
+<dt>플레이</dt><dd>언제 누르고 언제 놓을지가 풀이가 된다</dd></dl></article>
+<article><h3>행동마다 오르는 TRACE</h3><dl class="facts"><dt>규칙</dt><dd>행동할 때마다 추적 수치가 오르고, 100이 되면 발각된다</dd>
+<dt>플레이</dt><dd>적은 행동으로 푸는 방법을 찾게 된다</dd></dl></article></div></section>
+    <section id="screens"><h2>화면</h2><div class="shots"><figure><img class="shot" src="../../assets/shift-remote/screenshot-blueprint.png" alt="설계도 화면" width="1280" height="720" loading="lazy"><figcaption>설계도 화면. 방을 옮기면 오르는 TRACE와 DASH가 움직이기까지 남은 시간을 함께 보여 줍니다.</figcaption></figure>
+<figure><img class="shot" src="../../assets/shift-remote/screenshot-floor.png" alt="의뢰 화면" width="1280" height="720" loading="lazy"><figcaption>의뢰 화면. 왼쪽에 건물, 오른쪽에 목표와 별 등급을 배치했습니다.</figcaption></figure><p>키보드 전용. 방향키로 방을 고르고 Shift와 방향키로 방을 밉니다.</p></div></section>
+    <section id="making"><h2>제작 방식</h2><dl class="facts"><dt>직접 한 일</dt><dd>기획 결정, 검토, 플레이테스트</dd>
+<dt>AI 활용</dt><dd>Claude Code: 코드 대부분, 음악(코드로 작성), 방 그림 제작 규칙, 대사 초안. PixelLab: 캐릭터와 메인 메뉴 이미지. 효과음은 AI로 만들지 않았습니다.</dd></dl></section>
+  </div>
+</div>
+</main>
+<footer class="site-foot" id="contact">
+  <h2>연락처</h2>
+  <a href="mailto:knctds135@gmail.com">knctds135@gmail.com</a>
+<a href="https://knctds135.itch.io">itch.io</a>
+<a href="https://github.com/ReaHRIneu/ReaHRIneu">GitHub</a>
+</footer>
+</div>
+</body>
+</html>
