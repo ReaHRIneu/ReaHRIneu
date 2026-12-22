@@ -20,27 +20,19 @@
 <meta property="og:image" content="https://reahrineu.github.io/ReaHRIneu/assets/shift-remote/cover.png">
 <link rel="icon" href="../../assets/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
 <script src="../../assets/player.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="side">
-  <a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="" width="48" height="48">ReaHRineu</a>
-  <a class="lang" href="../../en/works/shift-remote/index.html" lang="en" hreflang="en">English</a>
-  <button class="menu-btn" type="button" aria-label="메뉴 열기" data-open="메뉴 열기" data-close="메뉴 닫기" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav class="site-nav" id="site-nav" aria-label="카테고리"><ul>
-<li><a href="../../index.html">소개</a></li>
-<li><a href="../../works/index.html">작업물</a><ul><li><a href="../../works/index.html#games">제작한 게임</a><ul><li><a href="../../works/shift-remote/index.html" aria-current="page">SHIFT//REMOTE</a></li>
-<li><a href="../../works/samsara-of-seven-emotions/index.html">칠정윤회</a></li></ul></li></ul></li>
-  </ul>
-  <div class="side-contact"><a href="mailto:knctds135@gmail.com">이메일</a>
-<a href="https://knctds135.itch.io">itch.io</a>
-<a href="https://github.com/ReaHRIneu/ReaHRIneu">GitHub</a></div></nav>
+<header class="top">
+  <a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="" width="44" height="44"><span>ReaHRineu</span></a>
+  <nav aria-label="카테고리"><a href="../../index.html">소개</a>
+<a href="../../works/index.html" aria-current="true">작업물</a>
+  <a href="#contact">연락처</a>
+  <a class="lang" href="../../en/works/shift-remote/index.html" lang="en" hreflang="en">English</a></nav>
 </header>
-<div class="page">
 <main id="main">
 <div class="title">
   <nav class="crumb" aria-label="현재 위치"><a href="../index.html">작업물</a><span aria-hidden="true">/</span><a href="../index.html#games">제작한 게임</a></nav>
@@ -69,10 +61,10 @@
 <div><dt>행사</dt><dd>GitHub Game Off 2026</dd></div>
 <div><dt>규모</dt><dd>3개 챕터, 11개 의뢰</dd></div>
 <div><dt>언어</dt><dd>한국어, 영어</dd></div></dl>
-<div class="case-body">
-  <section class="summary"><h2>요약</h2><ul class="points"><li>플레이어는 조력자 DASH 대신 건물을 바꿉니다.</li>
+<section class="summary"><h2>요약</h2><ul><li>플레이어는 조력자 DASH 대신 건물을 바꿉니다.</li>
 <li>Shift를 누르는 동안만 방이 바뀌고, 손을 떼면 원래대로 돌아갑니다.</li>
 <li>3개 챕터, 11개 의뢰로 구성했습니다.</li></ul></section>
+<div class="case-body">
   <nav class="toc" aria-label="이 페이지 목차"><a href="#rules">핵심 규칙</a><a href="#screens">화면</a><a href="#making">제작 방식</a><a href="#download">파일 받기</a></nav>
   <div class="detail">
     <section id="rules"><h2>핵심 규칙</h2><div class="rules"><article><h3>직접 조작하지 않는 조력자</h3><dl><div><dt>규칙</dt><dd>DASH는 스스로 걸어간다</dd></div><div class="result"><dt>플레이</dt><dd>이동 경로를 예측하고 건물을 먼저 바꿔야 한다</dd></div></dl></article>
@@ -85,16 +77,19 @@
     <section id="download"><h2>파일 받기</h2><div class="actions"><a class="btn line" href="../../works/shift-remote/SHIFT-REMOTE-web.zip" download>웹 빌드 파일 받기 (zip, 18MB)</a><span class="note">2026-11-29 빌드</span></div><p class="note">압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.</p></section>
   </div>
 </div>
-<a class="next" href="../samsara-of-seven-emotions/index.html"><img src="../../assets/samsara-of-seven-emotions/cover.jpg" alt="" width="630" height="500" loading="lazy"><span><small>다음 게임</small><strong>칠정윤회</strong>품은 마음이 다음 생을 정한다</span></a>
+<section class="next" aria-label="다음 게임"><h2 class="small">다음 게임</h2><article class="panel">
+  <img src="../../assets/samsara-of-seven-emotions/screenshot-companions.jpg" alt="" width="1280" height="720" loading="lazy">
+  <div><div><h3><a href="../../works/samsara-of-seven-emotions/index.html">칠정윤회</a></h3><p>품은 마음이 다음 생을 정한다</p></div>
+  <div class="actions"><a class="btn" href="../../works/samsara-of-seven-emotions/index.html#play" aria-label="칠정윤회 플레이하기">플레이하기</a><a class="btn line" href="../../works/samsara-of-seven-emotions/index.html#rules" aria-label="칠정윤회 설계 내용">설계 내용</a></div></div>
+</article></section>
 <dialog class="viewer" aria-label="화면 크게 보기"><button class="btn" type="button">닫기</button><div class="pan"><img alt=""></div><p></p></dialog>
 </main>
 <footer class="site-foot" id="contact">
   <h2>연락처</h2>
-  <a href="mailto:knctds135@gmail.com">knctds135@gmail.com</a>
+  <div><a href="mailto:knctds135@gmail.com">knctds135@gmail.com</a>
 <a href="https://knctds135.itch.io">itch.io</a>
 <a href="https://github.com/ReaHRIneu/ReaHRIneu">GitHub</a>
-  <span class="soon">SNS (주소 준비 중)</span>
+  <span class="soon">SNS (주소 준비 중)</span></div>
 </footer>
-</div>
 </body>
 </html>

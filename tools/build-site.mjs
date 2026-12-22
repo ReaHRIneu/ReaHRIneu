@@ -36,8 +36,6 @@ function build(lang, site) {
   const other = lang === 'en' ? { lang: 'ko', dir: '', name: '한국어' } : { lang: 'en', dir: 'en/', name: 'English' };
   // 자료가 있는 분류만 보여 준다
   const kinds = site.kinds.filter((k) => k.id === 'games' ? games.length : k.items.length);
-  const social = site.social.filter(([, u]) => u);
-  const isMail = (u) => u.startsWith('mailto:');
 
   // up = 저장소 맨 위(그림·게임 파일), home = 이 언어의 맨 위(페이지)
   function page(file, { title, desc, image, body, player }) {
@@ -45,11 +43,6 @@ function build(lang, site) {
     const home = up + dir;
     const here = (p) => (p === file ? ' aria-current="page"' : '');
     const url = (d) => site.siteUrl + d + file.replace(/index\.html$/, '');
-    const menu = each(site.categories, (c) => {
-      const sub = !c.children ? '' : `<ul>${each(kinds, (k) => `<li><a href="${home}works/index.html#${k.id}">${e(k.name)}</a>${k.id !== 'games' ? ''
-        : `<ul>${each(games, (g) => `<li><a href="${home}works/${g.id}/index.html"${here(`works/${g.id}/index.html`)}>${e(g.title)}</a></li>`)}</ul>`}</li>`)}</ul>`;
-      return `<li><a href="${home}${c.page}"${here(c.page)}>${e(c.name)}</a>${sub}</li>`;
-    });
     const html = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -72,35 +65,31 @@ function build(lang, site) {
 <meta property="og:image" content="${site.siteUrl}${image}">
 <link rel="icon" href="${up}assets/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="${up}assets/site.css">
-<script src="${up}assets/site.js" defer></script>${player ? `\n<script src="${up}assets/player.js" defer></script>` : ''}
+${player ? `<script src="${up}assets/player.js" defer></script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${e(ui.skip)}</a>
-<header class="side">
-  <a class="brand" href="${home}index.html"><img src="${up}assets/logo.png" alt="" width="48" height="48">${e(profile.name)}</a>
-  <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a>
-  <button class="menu-btn" type="button" aria-label="${e(ui.menuOpen)}" data-open="${e(ui.menuOpen)}" data-close="${e(ui.menuClose)}" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav class="site-nav" id="site-nav" aria-label="${e(ui.categories)}"><ul>
-${menu}
-  </ul>
-  <div class="side-contact">${each(site.contact, ([n, u]) => `<a href="${u}">${isMail(u) ? e(ui.email) : e(n)}</a>`)}${each(social, ([n, u]) => `<a href="${u}">${e(n)}</a>`)}</div></nav>
+<header class="top">
+  <a class="brand" href="${home}index.html"><img src="${up}assets/logo.png" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
+  <nav aria-label="${e(ui.categories)}">${each(site.categories, (c) => `<a href="${home}${c.page}"${file.startsWith('works/') && c.page.startsWith('works/') ? ` aria-current="${here(c.page) ? 'page' : 'true'}"` : here(c.page)}>${e(c.name)}</a>`)}
+  <a href="#contact">${e(ui.contact)}</a>
+  <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></nav>
 </header>
-<div class="page">
 <main id="main">
 ${body(up, home)}
 </main>
 <footer class="site-foot" id="contact">
   <h2>${e(ui.contact)}</h2>
-  ${each(site.contact, ([n, u]) => `<a href="${u}">${e(n)}</a>`)}
-  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me">${e(n)}</a>` : `<span class="soon">${e(ui.social)} (${e(ui.soon)})</span>`)}
+  <div>${each(site.contact, ([n, u]) => `<a href="${u}">${e(n)}</a>`)}
+  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me">${e(n)}</a>` : `<span class="soon">${e(ui.social)} (${e(ui.soon)})</span>`)}</div>
 </footer>
-</div>
 </body>
 </html>
 `;
     // 영문 페이지에 번역하지 않은 문구가 남으면 멈춘다(언어 전환 링크는 제외)
+    if (html.includes('undefined')) throw new Error(`내용이 빠졌습니다(${file}): ${html.match(/.*undefined.*/)[0].trim()}`);
     const left = lang === 'en' && html.replace(other.name, '').match(/.*[가-힣].*/);
     if (left) throw new Error(`영문 번역이 빠졌습니다(${file}): ${left[0].trim()}`);
     const out = path.join(root, dir, file);
@@ -109,45 +98,35 @@ ${body(up, home)}
     count += 1;
   }
 
-  const gameCard = (up, home) => (g) => `<article class="card">
-  <a class="cover" href="${home}works/${g.id}/index.html" tabindex="-1" aria-hidden="true"><img src="${up}assets/${g.id}/${g.cover}" alt="" width="630" height="500"></a>
-  <div class="card-body">
-    <p class="tags"><span>${e(g.genre)}</span><span>${e(g.meta[0][1])}</span></p>
-    <h3><a href="${home}works/${g.id}/index.html">${e(g.title)}</a></h3>
-    <p class="sub">${e(g.sub)}</p>
-    <p class="note">${e(g.meta[1][1])}</p>
-  </div>
+  // 게임 한 편을 화면 가득 보여 주는 칸
+  const panel = (up, home) => (g) => `<article class="panel">
+  <img src="${up}assets/${g.id}/${g.wide}" alt="" width="1280" height="720" loading="lazy">
+  <div><div><h3><a href="${home}works/${g.id}/index.html">${e(g.title)}</a></h3><p>${e(g.sub)}</p></div>
+  <div class="actions"><a class="btn" href="${home}works/${g.id}/index.html#play" aria-label="${e(g.title)} ${e(ui.play)}">${e(ui.play)}</a><a class="btn line" href="${home}works/${g.id}/index.html#rules" aria-label="${e(g.title)} ${e(ui.design)}">${e(ui.design)}</a></div></div>
 </article>`;
 
   // 메인: 브랜딩 → 소개 → 이력 → 작업물 요약
   page('index.html', {
     title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: 'assets/banner.png',
     body: (up, home) => `<section class="hero">
-  <div>
-    <p class="role">${e(profile.role)}</p>
-    <h1>${e(profile.name)}</h1>
-    <p class="tagline">${e(profile.tagline)}</p>
-    <div class="actions"><a class="btn" href="${home}works/index.html">${e(ui.seeWorks)}</a><a class="btn line" href="#contact">${e(ui.getInTouch)}</a></div>
-  </div>
-  <img class="mascot" src="${up}assets/mascot.webp" alt="${e(ui.mascot)}" width="434" height="461">
+  <h1>${e(profile.name)}</h1>
+  <img class="mascot" src="${up}assets/mascot.webp" alt="${e(ui.mascot)}" width="868" height="922">
+  <div class="hero-foot"><p><b>${e(profile.role)}</b>${e(profile.tagline)}</p><a class="btn" href="${home}works/index.html">${e(ui.seeWorks)}</a></div>
 </section>
-<section class="split" id="about">
-  <h2>${e(ui.about)}</h2>
-  <div class="stack"><p class="lead">${e(profile.about[0])}</p>${each(profile.about.slice(1), (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div>
-</section>
-<section class="split" id="history">
-  <h2>${e(ui.history)}</h2>
-  <ol class="history">${each(site.history, (h) => `<li><span class="when">${e(h.when)}</span><div><h3>${e(h.what)}</h3><p>${e(h.detail)}</p></div></li>`)}</ol>
+<section class="about" id="about">
+  <div><h2>${e(profile.about[0])}</h2>${each(profile.about.slice(1), (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div>
+  <div id="history"><h2 class="small">${e(ui.history)}</h2>
+  <ol class="history">${each(site.history, (h) => `<li><h3>${e(h.what)}</h3><p>${e(h.detail)}</p><span>${e(h.when)}</span></li>`)}</ol></div>
 </section>
 <section id="works">
   <div class="head"><h2>${e(ui.works)}</h2><a class="text-link" href="${home}works/index.html">${e(ui.allWorks)}</a></div>
-  <div class="cards">${each(games, gameCard(up, home))}</div>
+  ${each(games, panel(up, home))}
 </section>`,
   });
 
   page('works/index.html', {
     title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: 'assets/banner.png',
-    body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1></div>
+    body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1>${kinds.length > 1 ? `<nav class="jump" aria-label="${e(ui.categories)}">${each(kinds, (k) => `<a href="#${k.id}">${e(k.name)}</a>`)}</nav>` : ''}</div>
 ${each(kinds, (k) => `<section class="kind" id="${k.id}">
   <div class="kind-head"><h2>${e(k.name)}</h2><p>${e(k.desc)}</p></div>
   ${k.id === 'games' ? each(games, (g) => `<article class="feature">
@@ -177,7 +156,7 @@ ${each(kinds, (k) => `<section class="kind" id="${k.id}">
     const next = games[(i + 1) % games.length];
     page(`works/${g.id}/index.html`, {
       title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/${g.id}/${g.cover}`, player: true,
-      body: (up) => `<div class="title">
+      body: (up, home) => `<div class="title">
   <nav class="crumb" aria-label="${e(ui.crumb)}"><a href="../index.html">${e(ui.works)}</a><span aria-hidden="true">/</span><a href="../index.html#games">${e(kinds[0].name)}</a></nav>
   <h1>${e(g.title)}</h1><p>${e(g.sub)}</p>
 </div>
@@ -197,8 +176,8 @@ ${each(kinds, (k) => `<section class="kind" id="${k.id}">
   <p class="note">${e(g.note)}</p>
 </section>
 <dl class="meta">${each(g.meta, ([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`)}</dl>
+<section class="summary"><h2>${e(ui.summary)}</h2><ul>${each(g.summary, (t) => `<li>${e(t)}</li>`)}</ul></section>
 <div class="case-body">
-  <section class="summary"><h2>${e(ui.summary)}</h2><ul class="points">${each(g.summary, (t) => `<li>${e(t)}</li>`)}</ul></section>
   <nav class="toc" aria-label="${e(ui.toc)}">${['rules', 'screens', 'making', 'download'].map((id) => `<a href="#${id}">${e(ui[id])}</a>`).join('')}</nav>
   <div class="detail">
     <section id="rules"><h2>${e(ui.rules)}</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>${e(ui.rule)}</dt><dd>${e(rule)}</dd></div><div class="result"><dt>${e(ui.result)}</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
@@ -207,7 +186,7 @@ ${each(kinds, (k) => `<section class="kind" id="${k.id}">
     <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download>${e(fill(ui.zip, zip))}</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
   </div>
 </div>
-<a class="next" href="../${next.id}/index.html"><img src="${up}assets/${next.id}/${next.cover}" alt="" width="630" height="500" loading="lazy"><span><small>${e(ui.next)}</small><strong>${e(next.title)}</strong>${e(next.sub)}</span></a>
+<section class="next" aria-label="${e(ui.next)}"><h2 class="small">${e(ui.next)}</h2>${panel(up, home)(next)}</section>
 <dialog class="viewer" aria-label="${e(ui.viewer)}"><button class="btn" type="button">${e(ui.close)}</button><div class="pan"><img alt=""></div><p></p></dialog>`,
     });
   });

@@ -7,8 +7,7 @@
     },
     {
       "name": "Works",
-      "page": "works/index.html",
-      "children": true
+      "page": "works/index.html"
     }
   ],
   "profile": {
@@ -61,8 +60,6 @@
   "ui": {
     "build": "Build {}",
     "skip": "Skip to content",
-    "menuOpen": "Open menu",
-    "menuClose": "Close menu",
     "categories": "Categories",
     "email": "Email",
     "contact": "Contact",

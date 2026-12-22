@@ -8,8 +8,7 @@
     },
     {
       "name": "작업물",
-      "page": "works/index.html",
-      "children": true
+      "page": "works/index.html"
     }
   ],
   "profile": {
@@ -70,6 +69,7 @@
       "title": "SHIFT//REMOTE",
       "sub": "조력자를 직접 움직일 수 없는 원격 해킹 퍼즐",
       "cover": "cover.png",
+      "wide": "screenshot-floor.png",
       "event": "GitHub Game Off 2026 (주제 SHIFT)",
       "genre": "원격 해킹 퍼즐",
       "tools": "Unity 6, C#",
@@ -206,6 +206,7 @@
       "title": "칠정윤회",
       "sub": "품은 마음이 다음 생을 정한다",
       "cover": "cover.jpg",
+      "wide": "screenshot-companions.jpg",
       "event": "Official Unity Game Jam 2026",
       "genre": "로그라이트 전략·퍼즐",
       "tools": "Unity 6, C#",
@@ -353,8 +354,6 @@
   "ui": {
     "build": "{} 빌드",
     "skip": "본문으로 건너뛰기",
-    "menuOpen": "메뉴 열기",
-    "menuClose": "메뉴 닫기",
     "categories": "카테고리",
     "email": "이메일",
     "contact": "연락처",
@@ -367,7 +366,7 @@
     "mascot": "등불을 든 보라색 두건 마스코트",
     "worksDesc": "브라우저에서 바로 플레이할 수 있는 게임과 설계 내용.",
     "play": "플레이하기",
-    "design": "설계 내용 보기",
+    "design": "설계 내용",
     "crumb": "현재 위치",
     "start": "게임 시작",
     "load": "{}MB를 내려받습니다",
