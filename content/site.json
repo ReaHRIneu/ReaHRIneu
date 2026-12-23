@@ -1,6 +1,6 @@
 {
   "_doc": "한국어 원본. 영문은 content/site.en.json에 같은 위치로 적는다. 영문에 한글이 남으면 생성이 멈춘다.",
-  "_slots": "비어 있으면 화면에 나오지 않는 자리. profile.cv: 공개 이력서 PDF 경로 / games의 reflect: [[제목, 글]], video: mp4 경로, share: 공유용 그림 1200x630 경로 / kinds의 items: id를 적으면 상세 페이지가 생긴다. 형식은 content/wireframe.json의 docs 참고(meta는 [아이콘, 이름, 값])",
+  "_slots": "비어 있으면 화면에 나오지 않는 자리. profile.cv: 공개 이력서 PDF 경로 / games의 reflect: [[제목, 글]], video: mp4 경로(같은 이름의 jpg가 대표 화면) / kinds의 items: id를 적으면 상세 페이지가 생긴다. 형식은 content/wireframe.json의 docs 참고(meta는 [아이콘, 이름, 값])",
   "siteUrl": "https://reahrineu.github.io/ReaHRIneu/",
   "categories": [
     {
@@ -87,8 +87,7 @@
       "poster": "screenshot-blueprint.png",
       "note": "키보드 전용 게임입니다. 키가 반응하지 않으면 게임 화면을 한 번 누르세요.",
       "reflect": [],
-      "video": "",
-      "share": "",
+      "video": "assets/shift-remote/play.mp4",
       "metaIcons": ["person", "trophy", "layers", "globe"],
       "meta": [
         [
@@ -227,8 +226,7 @@
       "poster": "screenshot-companions.jpg",
       "note": "마우스로 플레이합니다. 한 판은 15–25분 정도입니다.",
       "reflect": [],
-      "video": "",
-      "share": "",
+      "video": "assets/samsara-of-seven-emotions/play.mp4",
       "metaIcons": ["person", "trophy", "clock", "globe"],
       "meta": [
         [

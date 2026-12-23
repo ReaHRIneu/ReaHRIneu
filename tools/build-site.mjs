@@ -93,7 +93,10 @@ ${lost ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 <meta property="og:url" content="${url(dir)}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
-<meta property="og:image" content="${site.siteUrl}${image}">
+<meta property="og:image" content="${site.siteUrl}${image}">${image.startsWith('assets/share/') ? `
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ''}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}${asset('logo.png')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
@@ -158,7 +161,7 @@ ${body(up, home)}
 
   // 메인: 브랜딩 → 짧은 소개와 이력 → 작업물 요약. 자세한 내용은 각 페이지에 둔다
   page('index.html', {
-    title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: 'assets/banner.png',
+    title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: `assets/share/home-${lang}.jpg`,
     script: ['slides.js', 'cards.js'],
     body: (up, home) => `<section class="intro" aria-label="${e(ui.introLabel)}">
   <div class="track">${each(site.intro, (s, i) => `<article class="slide"><div class="slide-text">${i ? `<h2>${e(s.title)}</h2>` : `<h1>${e(s.title)}</h1>`}<p>${e(s.text)}</p><a class="btn" href="${home}${s.link}">${e(s.button)}</a></div>${art[s.id](up)}</article>`)}</div>
@@ -177,19 +180,19 @@ ${body(up, home)}
   });
 
   page('about/index.html', {
-    title: `${ui.about} · ${profile.name}`, desc: `${profile.role}. ${profile.about[0]}`, image: 'assets/banner.png',
+    title: `${ui.about} · ${profile.name}`, desc: `${profile.role}. ${profile.about[0]}`, image: `assets/share/home-${lang}.jpg`,
     body: () => `<div class="title"><h1>${e(ui.about)}</h1></div>
 <section class="split"><h2>${e(profile.role)}</h2><div class="prose">${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div></section>`,
   });
 
   page('history/index.html', {
-    title: `${ui.history} · ${profile.name}`, desc: site.history.map((h) => `${h.what}: ${h.detail}`).join('. '), image: 'assets/banner.png',
+    title: `${ui.history} · ${profile.name}`, desc: site.history.map((h) => `${h.what}: ${h.detail}`).join('. '), image: `assets/share/home-${lang}.jpg`,
     body: (up) => `<div class="title"><h1>${e(ui.history)}</h1>${fileActions(up, profile.cv, ui.cv)}</div>
 <ol class="history">${each(site.history, (h) => `<li><span>${e(h.when)}</span><div><h2>${e(h.what)}</h2><p class="sub">${e(h.detail)}</p></div></li>`)}</ol>`,
   });
 
   page('works/index.html', {
-    title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: 'assets/banner.png', script: 'cards.js',
+    title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: `assets/share/home-${lang}.jpg`, script: 'cards.js',
     body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1></div>
 ${each(kinds, (k) => `<section class="split" id="${k.id}">
   <h2 class="kind">${icon(kindIcon[k.id])}${e(k.name)}</h2>
@@ -208,7 +211,7 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
     const zip = mb(fs.statSync(path.join(work, g.build.zip)).size);
     const next = kinds[0].works[(i + 1) % games.length];
     page(`works/${g.id}/index.html`, {
-      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: g.share || `assets/${g.id}/${g.cover}`, script: ['player.js', 'reader.js'],
+      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/share/${g.id}-${lang}.jpg`, script: ['player.js', 'reader.js'],
       body: (up, home) => `${caseTitle('games', g)}
 <section class="player" id="play" aria-label="${e(g.title)}">
   <div class="screen" data-src="${up}works/${g.id}/play/index.html" data-title="${e(fill(ui.frame, g.title))}">
@@ -231,7 +234,7 @@ ${summary(g.summary, g.meta.map((m, n) => [g.metaIcons[n], ...m]))}
   <div class="detail">
     <section id="rules"><h2>${e(ui.rules)}</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>${e(ui.rule)}</dt><dd>${e(rule)}</dd></div><div class="result"><dt>${e(ui.result)}</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
     ${g.reflect.length ? `<section id="reflect"><h2>${e(ui.reflect)}</h2><div class="reflect">${each(g.reflect, ([t, text]) => `<article><h3>${e(t)}</h3><p>${e(text)}</p></article>`)}</div></section>` : ''}
-    <section id="screens"><h2>${e(ui.screens)}</h2>${!g.video ? '' : isWire(g.video) ? wireBox(g.video) : `<video src="${up}${g.video}" poster="${up}assets/${g.id}/${g.poster}" controls muted playsinline preload="none" width="1280" height="720" aria-label="${e(g.title)} ${e(ui.video)}"></video>`}<div class="shots">${each(g.screens.map(([f, ...rest]) => [`assets/${g.id}/${f}`, ...rest]), figure(up))}</div></section>
+    <section id="screens"><h2>${e(ui.screens)}</h2>${!g.video ? '' : isWire(g.video) ? wireBox(g.video) : `<video src="${up}${g.video}" poster="${up}${g.video.replace(/mp4$/, 'jpg')}" controls muted playsinline preload="none" width="1280" height="720" aria-label="${e(g.title)} ${e(ui.video)}"></video>`}<div class="shots">${each(g.screens.map(([f, ...rest]) => [`assets/${g.id}/${f}`, ...rest]), figure(up))}</div></section>
     <section id="making"><h2>${e(ui.making)}</h2>${facts(g.making)}</section>
     <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download ${named(fill(ui.zip, zip))}>${icon('download')}zip ${zip}MB</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
   </div>
@@ -243,7 +246,7 @@ ${caseEnd(up, home, next)}`,
   // 게임이 아닌 프로젝트의 상세 페이지: items에 id가 있으면 만든다
   const all = kinds.flatMap((k) => k.works);
   kinds.filter((k) => k.id !== 'games').forEach((k) => k.works.filter((w) => w.id).forEach((w) => page(`works/${w.id}/index.html`, {
-    title: `${w.title} · ${profile.name}`, desc: w.sub, image: w.share || (isWire(w.image) ? 'assets/banner.png' : w.image), script: 'reader.js',
+    title: `${w.title} · ${profile.name}`, desc: w.sub, image: w.share || (isWire(w.image) ? `assets/share/home-${lang}.jpg` : w.image), script: 'reader.js',
     body: (up, home) => `${caseTitle(k.id, w)}
 ${summary(w.summary, w.meta)}
 ${fileActions(up, w.file, ui.viewFile)}
@@ -256,13 +259,13 @@ ${caseEnd(up, home, all[(all.indexOf(w) + 1) % all.length])}`,
 
   // 잘못된 주소: 언어를 알 수 없어 한 장에 두 언어를 함께 적는다
   if (lang === 'ko') {
-    page('404.html', { title: `404 · ${profile.name}`, desc: ui.lost, image: 'assets/banner.png', lost: true,
+    page('404.html', { title: `404 · ${profile.name}`, desc: ui.lost, image: `assets/share/home-${lang}.jpg`, lost: true,
       body: (up, home) => `<section class="lost"><img src="${up}${asset('mascot.webp')}" alt="" width="876" height="930"><div><h1>${e(ui.lost)}</h1><p lang="en">This page does not exist.</p><div class="actions"><a class="btn" href="${home}index.html">${e(ui.toHome)}</a><a class="btn line" href="${wire ? '#' : `${home}en/index.html`}" lang="en">Home in English</a></div></div></section>`,
     });
   }
 
   if (wire) {
-    page('plan.html', { title: '와이어프레임', desc: '와이어프레임', image: 'assets/banner.png',
+    page('plan.html', { title: '와이어프레임', desc: '와이어프레임', image: `assets/share/home-${lang}.jpg`,
       body: () => `<div class="title"><h1>와이어프레임</h1><p>점선 칸은 자료가 들어갈 자리입니다. 공개 사이트에는 자료를 넣은 항목만 나옵니다.</p></div>
 <ol class="plan">${each(wire.plan, ([name, link, what, need]) => `<li><h2><a href="${link}">${e(name)}</a></h2><p>${e(what)}</p><p class="sub">필요한 자료: ${e(need)}</p></li>`)}</ol>
 <section id="share"><h2>링크 공유용 그림 구성 (1200×630)</h2><div class="shares">${each([['메인', `${profile.name} / ${profile.role}`, '마스코트'], ...games.map((g) => [g.title, `${g.title} / ${g.sub}`, '게임 표지']), ['기획 문서', '[문서 제목] / [한 줄 설명]', '문서 대표 그림']], ([where, text, art]) => `<figure><div class="share"><div>${e(text)}</div><div>${e(art)}</div></div><figcaption>${e(where)}</figcaption></figure>`)}</div></section>`,
