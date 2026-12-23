@@ -30,6 +30,12 @@
       ]
     ]
   },
+  "_intro": "첫 화면 슬라이드 3장: 누구인지, 어떤 작업을 하는지, 어떤 페이지인지. tab은 아래 단추, link는 단추가 여는 페이지",
+  "intro": [
+    { "id": "who", "tab": "소개", "title": "게임 기획자 ReaHRineu의 포트폴리오", "text": "시스템과 콘텐츠를 설계합니다. 다양한 감정과 경험을 게임으로 풀어냅니다.", "button": "소개 보기", "link": "about/index.html" },
+    { "id": "what", "tab": "하는 일", "title": "규칙과 수치로 플레이 경험을 설계합니다", "text": "기획 의도를 먼저 정하고, 그 의도가 실제 플레이에서 살아 있는지 직접 만들어 확인합니다.", "button": "설계 사례 보기", "link": "works/shift-remote/index.html#rules" },
+    { "id": "site", "tab": "이 페이지", "title": "만든 게임을 이 페이지에서 바로 플레이합니다", "text": "게임마다 핵심 규칙과 제작 방식을 함께 정리했습니다.", "button": "작업물 보기", "link": "works/index.html" }
+  ],
   "_history": "공개 확인을 마친 이력만 적는다. 이 파일도 공개된다.",
   "history": [
     {
@@ -391,6 +397,9 @@
     "next": "다른 작업물",
     "moreAbout": "소개 자세히 보기",
     "preparing": "준비 중",
+    "introLabel": "사이트 소개",
+    "pause": "자동 넘김 멈추기",
+    "resumeSlides": "자동 넘김 켜기",
     "viewer": "화면 크게 보기",
     "close": "닫기",
     "caseDesc": "{sub}. {event} 출품작의 핵심 규칙과 제작 방식.",

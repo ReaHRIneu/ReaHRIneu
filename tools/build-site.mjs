@@ -2,14 +2,17 @@
 // 사용법: node tools/build-site.mjs   (HTML은 직접 고치지 않는다)
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (name) => JSON.parse(fs.readFileSync(path.join(root, 'content', name), 'utf8'));
 const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const each = (list, fn) => list.map(fn).join('\n');
+const each = (list, fn) => list.map((x, i) => fn(x, i)).join('\n');
 const fill = (text, value) => text.replace('{}', value);
 const facts = (rows) => `<dl class="facts">${each(rows, ([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`)}</dl>`;
 const dirSize = (dir) => fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+// 파일 내용이 바뀌면 주소도 바뀐다: 브라우저가 이전 스타일을 새 페이지에 섞어 쓰지 않게 한다
+const asset = (name) => `assets/${name}?v=${crypto.createHash('sha256').update(/\.(css|js)$/.test(name) ? fs.readFileSync(path.join(root, 'assets', name), 'utf8').replace(/\r/g, '') : fs.readFileSync(path.join(root, 'assets', name))).digest('hex').slice(0, 8)}`;
 const mb = (n) => Math.round(n / 1024 / 1024);
 
 // 영문은 원본 위에 덮는다. id가 있는 목록은 id로 맞추고, 나머지 목록은 통째로 바꾼다
@@ -41,7 +44,7 @@ function build(lang, site) {
   const card = (up, home) => (w) => `<article class="card"><img src="${up}${w.image}" alt="" width="630" height="500" loading="lazy"><div><p class="label">${e(w.label)}</p><h3><a href="${w.link(up, home)}">${e(w.title)}</a></h3><p class="sub">${e(w.sub)}</p></div></article>`;
 
   // up = 저장소 맨 위(그림·게임 파일), home = 이 언어의 맨 위(페이지)
-  function page(file, { title, desc, image, body, player }) {
+  function page(file, { title, desc, image, body, script }) {
     const up = '../'.repeat((dir + file).split('/').length - 1);
     const home = up + dir;
     const here = (p) => (p === file ? ' aria-current="page"' : '');
@@ -66,16 +69,16 @@ function build(lang, site) {
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:image" content="${site.siteUrl}${image}">
-<link rel="icon" href="${up}assets/logo.png">
+<link rel="icon" href="${up}${asset('logo.png')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="${up}assets/site.css">
-${player ? `<script src="${up}assets/player.js" defer></script>` : ''}
+<link rel="stylesheet" href="${up}${asset('site.css')}">
+${script ? `<script src="${up}${asset(script)}" defer></script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${e(ui.skip)}</a>
 <header class="top">
-  <a class="brand" href="${home}index.html"><img src="${up}assets/logo.png" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
+  <a class="brand" href="${home}index.html"><img src="${up}${asset('logo.png')}" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
   <nav aria-label="${e(ui.categories)}">${each(site.categories, (c) => `<a href="${home}${c.page}"${file.startsWith('works/') && c.page.startsWith('works/') ? ` aria-current="${here(c.page) ? 'page' : 'true'}"` : here(c.page)}>${e(c.name)}</a>`)}
   <a href="#contact">${e(ui.contact)}</a>
   <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></nav>
@@ -101,14 +104,21 @@ ${body(up, home)}
     count += 1;
   }
 
+  // 첫 화면 슬라이드의 그림: 마스코트 / 규칙이 플레이가 되는 예 / 플레이할 수 있는 게임
+  const [, rule, playing] = games[0].rules[0];
+  const art = {
+    who: (up) => `<img class="mascot" src="${up}${asset('mascot.webp')}" alt="${e(ui.mascot)}" width="876" height="930">`,
+    what: (up) => `<figure class="art-rule"><img src="${up}assets/${games[0].id}/${games[0].poster}" alt="${e(games[0].title)}" width="1280" height="720"><figcaption><span><b>${e(ui.rule)}</b>${e(rule)}</span><span><b>${e(ui.result)}</b>${e(playing)}</span></figcaption></figure>`,
+    site: (up) => `<div class="art-games">${each(games, (g) => `<img src="${up}assets/${g.id}/${g.cover}" alt="${e(g.title)}" width="630" height="500">`)}</div>`,
+  };
+
   // 메인: 브랜딩 → 짧은 소개와 이력 → 작업물 요약. 자세한 내용은 각 페이지에 둔다
   page('index.html', {
     title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: 'assets/banner.png',
-    body: (up, home) => `<section class="hero">
-  <div><h1>${e(profile.name)}</h1>
-  <p><b>${e(profile.role)}</b>${e(profile.tagline)}</p>
-  <a class="btn" href="${home}works/index.html">${e(ui.seeWorks)}</a></div>
-  <img class="mascot" src="${up}assets/mascot.webp" alt="${e(ui.mascot)}" width="868" height="922">
+    script: 'slides.js',
+    body: (up, home) => `<section class="intro" aria-label="${e(ui.introLabel)}">
+  <div class="track">${each(site.intro, (s, i) => `<article class="slide"><div class="slide-text">${i ? `<h2>${e(s.title)}</h2>` : `<h1>${e(s.title)}</h1>`}<p>${e(s.text)}</p><a class="btn" href="${home}${s.link}">${e(s.button)}</a></div>${art[s.id](up)}</article>`)}</div>
+  <div class="slide-bar" hidden>${each(site.intro, (s, i) => `<button type="button" data-slide="${i}">${e(s.tab)}</button>`)}<button class="toggle" type="button" data-pause="${e(ui.pause)}" data-play="${e(ui.resumeSlides)}">${e(ui.pause)}</button></div>
 </section>
 <section class="brief">
   <h2>${e(ui.history)}</h2>
@@ -148,7 +158,7 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
     const zip = mb(fs.statSync(path.join(work, g.build.zip)).size);
     const next = kinds[0].works[(i + 1) % games.length];
     page(`works/${g.id}/index.html`, {
-      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/${g.id}/${g.cover}`, player: true,
+      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/${g.id}/${g.cover}`, script: 'player.js',
       body: (up, home) => `<div class="title">
   <nav class="crumb" aria-label="${e(ui.crumb)}"><a href="../index.html">${e(ui.works)}</a><span aria-hidden="true">/</span><a href="../index.html#games">${e(kinds[0].name)}</a></nav>
   <h1>${e(g.title)}</h1><p>${e(g.sub)}</p>

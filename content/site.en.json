@@ -28,6 +28,11 @@
       ]
     ]
   },
+  "intro": [
+    { "id": "who", "tab": "About", "title": "Portfolio of ReaHRineu, game designer", "text": "I design systems and content, turning emotions and experiences into games.", "button": "About me" },
+    { "id": "what", "tab": "What I do", "title": "I design play through rules and numbers", "text": "I start from a clear design intent, then build the game myself to check whether it holds up in play.", "button": "See a design example" },
+    { "id": "site", "tab": "This site", "title": "Play the games I made right on this site", "text": "Each game page also covers its core rules and how it was made.", "button": "See my works" }
+  ],
   "history": [
     {
       "when": "Nov 2026",
@@ -99,6 +104,9 @@
     "next": "More work",
     "moreAbout": "More about me",
     "preparing": "In preparation",
+    "introLabel": "Introduction",
+    "pause": "Pause slides",
+    "resumeSlides": "Play slides",
     "viewer": "Enlarged screenshot",
     "close": "Close",
     "caseDesc": "{sub}. Core rules and process behind this {event} entry.",
