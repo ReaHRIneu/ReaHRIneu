@@ -6,8 +6,12 @@
       "page": "about/index.html"
     },
     {
-      "name": "Works",
+      "name": "Projects",
       "page": "works/index.html"
+    },
+    {
+      "name": "History",
+      "page": "history/index.html"
     }
   ],
   "profile": {
@@ -31,7 +35,7 @@
   "intro": [
     { "id": "who", "tab": "About", "title": "Portfolio of ReaHRineu, game designer", "text": "I design systems and content, turning emotions and experiences into games.", "button": "About me" },
     { "id": "what", "tab": "What I do", "title": "I design play through rules and numbers", "text": "I start from a clear design intent, then build the game myself to check whether it holds up in play.", "button": "See a design example" },
-    { "id": "site", "tab": "This site", "title": "Play the games I made right on this site", "text": "Each game page also covers its core rules and how it was made.", "button": "See my works" }
+    { "id": "site", "tab": "This site", "title": "Play the games I made right on this site", "text": "Each game page also covers its core rules and how it was made.", "button": "See my projects" }
   ],
   "history": [
     {
@@ -70,12 +74,12 @@
     "contact": "Contact",
     "about": "About",
     "history": "History",
-    "works": "Works",
-    "allWorks": "See all works",
-    "seeWorks": "See my works",
+    "works": "Projects",
+    "allWorks": "See all projects",
+    "seeWorks": "See my projects",
     "getInTouch": "Get in touch",
     "mascot": "Mascot in a purple hood holding a lantern",
-    "worksDesc": "Games, the design behind them, and other work.",
+    "worksDesc": "Games, the design behind them, and other projects.",
     "play": "Play",
     "design": "Read the design",
     "crumb": "Breadcrumb",
@@ -101,8 +105,8 @@
     "download": "Download",
     "zip": "Download web build (zip, {} MB)",
     "zipNote": "Unzip it and open it through a web server to run it. To play right away, use the play button above.",
-    "next": "More work",
-    "moreAbout": "More about me",
+    "next": "More projects",
+    "moreHistory": "See full history",
     "preparing": "In preparation",
     "introLabel": "Introduction",
     "pause": "Pause slides",

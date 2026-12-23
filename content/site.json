@@ -7,8 +7,12 @@
       "page": "about/index.html"
     },
     {
-      "name": "작업물",
+      "name": "프로젝트",
       "page": "works/index.html"
+    },
+    {
+      "name": "이력",
+      "page": "history/index.html"
     }
   ],
   "profile": {
@@ -34,7 +38,7 @@
   "intro": [
     { "id": "who", "tab": "소개", "title": "게임 기획자 ReaHRineu의 포트폴리오", "text": "시스템과 콘텐츠를 설계합니다. 다양한 감정과 경험을 게임으로 풀어냅니다.", "button": "소개 보기", "link": "about/index.html" },
     { "id": "what", "tab": "하는 일", "title": "규칙과 수치로 플레이 경험을 설계합니다", "text": "기획 의도를 먼저 정하고, 그 의도가 실제 플레이에서 살아 있는지 직접 만들어 확인합니다.", "button": "설계 사례 보기", "link": "works/shift-remote/index.html#rules" },
-    { "id": "site", "tab": "이 페이지", "title": "만든 게임을 이 페이지에서 바로 플레이합니다", "text": "게임마다 핵심 규칙과 제작 방식을 함께 정리했습니다.", "button": "작업물 보기", "link": "works/index.html" }
+    { "id": "site", "tab": "이 페이지", "title": "만든 게임을 이 페이지에서 바로 플레이합니다", "text": "게임마다 핵심 규칙과 제작 방식을 함께 정리했습니다.", "button": "프로젝트 보기", "link": "works/index.html" }
   ],
   "_history": "공개 확인을 마친 이력만 적는다. 이 파일도 공개된다.",
   "history": [
@@ -337,7 +341,7 @@
       }
     }
   ],
-  "_kinds": "작업물 분류. items에 자료를 넣으면 목록과 작업물 페이지에 나타나고, 비어 있으면 작업물 페이지에 「준비 중」으로 표시한다. 메인에는 분류마다 앞의 2개만 나온다. items 형식: title, sub, image, alt, href, linkText",
+  "_kinds": "프로젝트 분류. items에 자료를 넣으면 목록과 프로젝트 페이지에 나타나고, 비어 있으면 프로젝트 페이지에 「준비 중」으로 표시한다. 메인에는 분류마다 앞의 2개만 나온다. items 형식: title, sub, image, alt, href, linkText",
   "kinds": [
     {
       "id": "games",
@@ -365,12 +369,12 @@
     "contact": "연락처",
     "about": "소개",
     "history": "이력",
-    "works": "작업물",
-    "allWorks": "작업물 전체 보기",
-    "seeWorks": "작업물 보기",
+    "works": "프로젝트",
+    "allWorks": "프로젝트 전체 보기",
+    "seeWorks": "프로젝트 보기",
     "getInTouch": "연락하기",
     "mascot": "등불을 든 보라색 두건 마스코트",
-    "worksDesc": "제작한 게임과 설계 내용, 그 밖의 작업물.",
+    "worksDesc": "제작한 게임과 설계 내용, 그 밖의 프로젝트.",
     "play": "플레이하기",
     "design": "설계 내용",
     "crumb": "현재 위치",
@@ -396,8 +400,8 @@
     "download": "파일 받기",
     "zip": "웹 빌드 파일 받기 (zip, {}MB)",
     "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 재생 단추를 누르세요.",
-    "next": "다른 작업물",
-    "moreAbout": "소개 자세히 보기",
+    "next": "다른 프로젝트",
+    "moreHistory": "이력 자세히 보기",
     "preparing": "준비 중",
     "introLabel": "사이트 소개",
     "pause": "자동 넘김 멈추기",

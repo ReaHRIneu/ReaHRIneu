@@ -87,7 +87,6 @@ ${script ? `<script src="${up}${asset(script)}" defer></script>` : ''}
 <header class="top">
   <a class="brand" href="${home}index.html"><img src="${up}${asset('logo.png')}" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
   <nav aria-label="${e(ui.categories)}">${each(site.categories, (c) => `<a href="${home}${c.page}"${file.startsWith('works/') && c.page.startsWith('works/') ? ` aria-current="${here(c.page) ? 'page' : 'true'}"` : here(c.page)}>${e(c.name)}</a>`)}
-  <a href="#contact">${e(ui.contact)}</a>
   <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}" ${named(other.name)}>${icon('globe')}<span aria-hidden="true">${other.lang === 'en' ? 'EN' : 'KO'}</span></a></nav>
 </header>
 <main id="main">
@@ -130,7 +129,7 @@ ${body(up, home)}
 <section class="brief">
   <h2>${e(ui.history)}</h2>
   <ol>${each(site.history, (h) => `<li><b>${e(h.what)}</b><span>${e(h.detail)}</span><span>${e(h.when)}</span></li>`)}</ol>
-  <a class="more" href="${home}about/index.html" ${named(ui.moreAbout)}>${icon('arrow')}</a>
+  <a class="more" href="${home}history/index.html" ${named(ui.moreHistory)}>${icon('arrow')}</a>
 </section>
 <section>
   <div class="head"><h2>${e(ui.works)}</h2><a class="more" href="${home}works/index.html" ${named(ui.allWorks)}>${icon('arrow')}</a></div>
@@ -141,8 +140,13 @@ ${body(up, home)}
   page('about/index.html', {
     title: `${ui.about} · ${profile.name}`, desc: `${profile.role}. ${profile.about[0]}`, image: 'assets/banner.png',
     body: () => `<div class="title"><h1>${e(ui.about)}</h1></div>
-<section class="split"><h2>${e(profile.role)}</h2><div class="prose">${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div></section>
-<section class="split"><h2>${e(ui.history)}</h2><ol class="history">${each(site.history, (h) => `<li><span>${e(h.when)}</span><div><h3>${e(h.what)}</h3><p class="sub">${e(h.detail)}</p></div></li>`)}</ol></section>`,
+<section class="split"><h2>${e(profile.role)}</h2><div class="prose">${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div></section>`,
+  });
+
+  page('history/index.html', {
+    title: `${ui.history} · ${profile.name}`, desc: site.history.map((h) => `${h.what}: ${h.detail}`).join('. '), image: 'assets/banner.png',
+    body: () => `<div class="title"><h1>${e(ui.history)}</h1></div>
+<ol class="history">${each(site.history, (h) => `<li><span>${e(h.when)}</span><div><h2>${e(h.what)}</h2><p class="sub">${e(h.detail)}</p></div></li>`)}</ol>`,
   });
 
   page('works/index.html', {
