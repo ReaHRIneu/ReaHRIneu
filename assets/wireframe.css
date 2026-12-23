@@ -1,0 +1,11 @@
+/* 와이어프레임 견본에서만 쓴다 */
+.wire { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 12px; border: 2px dashed var(--purple); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)); color: var(--lilac); text-align: center; }
+.card > .wire { padding: 12px; aspect-ratio: 63 / 50; }
+.next .card > .wire { padding: 4px; font-size: 13px; }
+.wire-btn { aspect-ratio: auto; min-height: 52px; padding: 0 26px; border-radius: 6px; background: none; }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; padding: 0; list-style: none; }
+.plan li { padding: 22px 26px; border: 2px dashed var(--purple); }
+.plan p { margin-top: 8px; }
+.shares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; margin-top: 20px; }
+.share { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; aspect-ratio: 1200 / 630; padding: 16px; border: 2px dashed var(--purple); }
+.share > div { display: grid; place-items: center; padding: 8px; border: 1px dashed var(--line); text-align: center; }

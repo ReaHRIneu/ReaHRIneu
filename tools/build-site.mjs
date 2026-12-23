@@ -1,5 +1,6 @@
 // 사이트 생성: content/site.json(한국어)과 content/site.en.json(영문)으로 모든 HTML을 만든다.
 // 사용법: node tools/build-site.mjs   (HTML은 직접 고치지 않는다)
+//         node tools/build-site.mjs --wireframe   빈 자리를 점선 칸으로 채운 견본을 _wireframe/에 만든다(공개되지 않음)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -32,13 +33,28 @@ const merge = (base, over) => {
 
 // 외부 전송·삽입을 막는 정책. 허용한 외부 주소는 글꼴뿐이다.
 const csp = ["default-src 'none'", "script-src 'self'", "style-src 'self' https://fonts.googleapis.com", 'font-src https://fonts.gstatic.com',
-  "img-src 'self'", "frame-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
+  "img-src 'self'", "media-src 'self'", "frame-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
 
 const korean = read('site.json');
 let count = 0;
+const paths = [];
+const wire = process.argv.includes('--wireframe') && read('wireframe.json');
+if (wire) {
+  korean.kinds.forEach((k) => { if (k.items && !k.items.length) k.items = wire[k.id]; });
+  korean.games.forEach((g) => { Object.assign(g, { reflect: g.reflect.length ? g.reflect : wire.game.reflect, video: g.video || wire.game.video }); });
+  korean.profile.cv ||= wire.cv;
+}
 build('ko', korean);
-build('en', merge(korean, read('site.en.json')));
+if (!wire) {
+  build('en', merge(korean, read('site.en.json')));
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${each(paths, (p) => `<url><loc>${korean.siteUrl}${p}</loc></url>`)}\n</urlset>\n`);
+}
 console.log(`페이지 ${count}개 생성`);
+
+// 'wire:'로 시작하는 값은 아직 없는 자료의 자리다
+function isWire(v) { return String(v).startsWith('wire:'); }
+function wireBox(v, kind = '') { return `<div class="wire ${kind}">${e(v.slice(5))}</div>`; }
+function picture(up, src, attrs) { return isWire(src) ? wireBox(src) : `<img src="${up}${src}" ${attrs}>`; }
 
 function build(lang, site) {
   const { profile, games, ui } = site;
@@ -47,13 +63,15 @@ function build(lang, site) {
   // 분류마다 작업물을 같은 형식으로 맞춘다: 게임은 상세 페이지로, 나머지는 적어 둔 주소로 연결한다
   const kinds = site.kinds.map((k) => ({ ...k, works: k.id === 'games'
     ? games.map((g) => ({ title: g.title, sub: g.sub, label: g.genre, image: `assets/${g.id}/${g.cover}`, link: (up, home) => `${home}works/${g.id}/index.html` }))
-    : k.items.map((w) => ({ ...w, label: k.name, link: (up) => up + w.href })) }));
-  const card = (up, home) => (w) => `<article class="card"><img src="${up}${w.image}" alt="" width="630" height="500" loading="lazy"><div><p class="label">${e(w.label)}</p><h3><a href="${w.link(up, home)}">${e(w.title)}</a></h3><p class="sub">${e(w.sub)}</p></div></article>`;
+    : k.items.map((w) => ({ ...w, label: k.name, link: (up, home) => w.id ? `${home}works/${w.id}/index.html` : up + w.href })) }));
+  const card = (up, home) => (w) => `<article class="card">${picture(up, w.image, 'alt="" width="630" height="500" loading="lazy"')}<div><p class="label">${e(w.label)}</p><h3><a href="${w.link(up, home)}">${e(w.title)}</a></h3><p class="sub">${e(w.sub)}</p></div></article>`;
 
   // up = 저장소 맨 위(그림·게임 파일), home = 이 언어의 맨 위(페이지)
-  function page(file, { title, desc, image, body, script }) {
-    const up = '../'.repeat((dir + file).split('/').length - 1);
-    const home = up + dir;
+  function page(file, { title, desc, image, body, script, lost }) {
+    // 404는 어느 깊이에서든 나올 수 있어 사이트 전체 경로를 쓴다
+    const top = lost && !wire ? new URL(site.siteUrl).pathname : '../'.repeat((dir + file).split('/').length - 1);
+    const up = top + (wire ? '../' : '');
+    const home = top + dir;
     const here = (p) => (p === file ? ' aria-current="page"' : '');
     const url = (d) => site.siteUrl + d + file.replace(/index\.html$/, '');
     const html = `<!doctype html>
@@ -66,10 +84,10 @@ function build(lang, site) {
 <title>${e(title)}</title>
 <meta name="description" content="${e(desc)}">
 <meta name="theme-color" content="#0b0a0f">
-<link rel="canonical" href="${url(dir)}">
+${lost ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(dir)}">
 <link rel="alternate" hreflang="ko" href="${url('')}">
 <link rel="alternate" hreflang="en" href="${url('en/')}">
-<link rel="alternate" hreflang="x-default" href="${url('en/')}">
+<link rel="alternate" hreflang="x-default" href="${url('en/')}">`}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'ko_KR'}">
 <meta property="og:url" content="${url(dir)}">
@@ -79,7 +97,7 @@ function build(lang, site) {
 <link rel="icon" href="${up}${asset('logo.png')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="${up}${asset('site.css')}">
+<link rel="stylesheet" href="${up}${asset('site.css')}">${wire ? `<link rel="stylesheet" href="${up}${asset('wireframe.css')}">` : ''}
 ${each([script ?? []].flat(), (f) => `<script src="${up}${asset(f)}" defer></script>`)}
 </head>
 <body>
@@ -87,7 +105,7 @@ ${each([script ?? []].flat(), (f) => `<script src="${up}${asset(f)}" defer></scr
 <header class="top">
   <a class="brand" href="${home}index.html"><img src="${up}${asset('logo.png')}" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
   <nav aria-label="${e(ui.categories)}">${each(site.categories, (c) => `<a href="${home}${c.page}"${file.startsWith('works/') && c.page.startsWith('works/') ? ` aria-current="${here(c.page) ? 'page' : 'true'}"` : here(c.page)}>${e(c.name)}</a>`)}
-  <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}" ${named(other.name)}>${icon('globe')}<span aria-hidden="true">${other.lang === 'en' ? 'EN' : 'KO'}</span></a></nav>
+  <a class="lang" href="${top}${wire ? file : other.dir + (lost ? 'index.html' : file)}" lang="${other.lang}" hreflang="${other.lang}" ${named(other.name)}>${icon('globe')}<span aria-hidden="true">${other.lang === 'en' ? 'EN' : 'KO'}</span></a></nav>
 </header>
 <main id="main">
 ${body(up, home)}
@@ -104,7 +122,8 @@ ${body(up, home)}
     if (html.includes('undefined')) throw new Error(`내용이 빠졌습니다(${file}): ${html.match(/.*undefined.*/)[0].trim()}`);
     const left = lang === 'en' && html.replaceAll(other.name, '').match(/.*[가-힣].*/);
     if (left) throw new Error(`영문 번역이 빠졌습니다(${file}): ${left[0].trim()}`);
-    const out = path.join(root, dir, file);
+    if (!lost) paths.push(dir + file.replace(/index\.html$/, ''));
+    const out = path.join(root, wire ? '_wireframe' : '', dir, file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
     count += 1;
@@ -117,6 +136,20 @@ ${body(up, home)}
     what: (up) => `<figure class="art-rule"><img src="${up}assets/${games[0].id}/${games[0].poster}" alt="${e(games[0].title)}" width="1280" height="720"><figcaption><span><b>${e(ui.rule)}</b>${e(rule)}</span><span><b>${e(ui.result)}</b>${e(playing)}</span></figcaption></figure>`,
     site: (up) => `<div class="art-games">${each(games, (g) => `<img src="${up}assets/${g.id}/${g.cover}" alt="${e(g.title)}" width="630" height="500">`)}</div>`,
   };
+
+  // 문서 파일: 새 창에서 보기와 받기. 자료가 없으면 아무것도 나오지 않는다
+  const fileActions = (up, file, name) => !file ? '' : isWire(file) ? `<div class="actions">${wireBox(`wire:${file.slice(5)} 보기`, 'wire-btn')}${wireBox(`wire:${file.slice(5)} 받기`, 'wire-btn')}</div>`
+    : `<div class="actions"><a class="btn" href="${up}${encodeURI(file)}" target="_blank" rel="noopener">${icon('document')}${e(name)}</a><a class="btn line" href="${up}${encodeURI(file)}" download ${named(ui.download)}>${icon('download')}PDF ${Math.max(1, mb(fs.statSync(path.join(root, file)).size))}MB</a></div>`;
+  const figure = (up) => ([src, alt, cap]) => `<figure>${isWire(src) ? wireBox(src) : `<a class="zoom" href="${up}${src}" aria-label="${e(fill(ui.zoom, alt))}"><img src="${up}${src}" alt="${e(alt)}" width="1280" height="720" loading="lazy"></a>`}<figcaption>${e(cap)}</figcaption></figure>`;
+  const toc = (rows) => `<nav class="toc" aria-label="${e(ui.toc)}">${rows.map(([id, name]) => `<a href="#${id}">${e(name)}</a>`).join('')}</nav>`;
+  const metaList = (rows) => `<dl class="facts">${each(rows, ([ic, k, v]) => `<dt ${named(k)}>${icon(ic)}<span class="hide">${e(k)}</span></dt><dd>${e(v)}</dd>`)}</dl>`;
+  const summary = (texts, rows) => `<section class="summary" aria-label="${e(ui.summary)}"><div>${each(texts, (t) => `<p>${e(t)}</p>`)}</div>${metaList(rows)}</section>`;
+  const caseTitle = (kind, w) => `<div class="title">
+  <nav class="crumb" aria-label="${e(ui.crumb)}"><a class="more" href="../index.html#${kind}" ${named(ui.allWorks)}>${icon('back')}</a></nav>
+  <h1>${e(w.title)}</h1><p>${e(w.sub)}</p>
+</div>`;
+  const caseEnd = (up, home, next) => `${next ? `<section class="next"><h2>${e(ui.next)}</h2><div class="cards">${card(up, home)(next)}</div></section>` : ''}
+<dialog class="viewer" aria-label="${e(ui.viewer)}"><button class="btn" type="button" ${named(ui.close)}>${icon('close')}</button><div class="pan"><img alt=""></div><p></p></dialog>`;
 
   // 한 분류에 자료가 한 쪽 분량을 넘으면 쪽 번호가 생긴다
   const pageSize = 6;
@@ -151,7 +184,7 @@ ${body(up, home)}
 
   page('history/index.html', {
     title: `${ui.history} · ${profile.name}`, desc: site.history.map((h) => `${h.what}: ${h.detail}`).join('. '), image: 'assets/banner.png',
-    body: () => `<div class="title"><h1>${e(ui.history)}</h1></div>
+    body: (up) => `<div class="title"><h1>${e(ui.history)}</h1>${fileActions(up, profile.cv, ui.cv)}</div>
 <ol class="history">${each(site.history, (h) => `<li><span>${e(h.when)}</span><div><h2>${e(h.what)}</h2><p class="sub">${e(h.detail)}</p></div></li>`)}</ol>`,
   });
 
@@ -175,11 +208,8 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
     const zip = mb(fs.statSync(path.join(work, g.build.zip)).size);
     const next = kinds[0].works[(i + 1) % games.length];
     page(`works/${g.id}/index.html`, {
-      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/${g.id}/${g.cover}`, script: 'player.js',
-      body: (up, home) => `<div class="title">
-  <nav class="crumb" aria-label="${e(ui.crumb)}"><a class="more" href="../index.html#games" ${named(ui.allWorks)}>${icon('back')}</a></nav>
-  <h1>${e(g.title)}</h1><p>${e(g.sub)}</p>
-</div>
+      title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: g.share || `assets/${g.id}/${g.cover}`, script: ['player.js', 'reader.js'],
+      body: (up, home) => `${caseTitle('games', g)}
 <section class="player" id="play" aria-label="${e(g.title)}">
   <div class="screen" data-src="${up}works/${g.id}/play/index.html" data-title="${e(fill(ui.frame, g.title))}">
     <img src="${up}assets/${g.id}/${g.poster}" alt="" width="1280" height="720">
@@ -195,18 +225,47 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
   </div>
   <p class="note">${e(g.note)}</p>
 </section>
-<section class="summary" aria-label="${e(ui.summary)}"><div>${each(g.summary, (t) => `<p>${e(t)}</p>`)}</div><dl class="facts">${each(g.meta, ([k, v], n) => `<dt ${named(k)}>${icon(g.metaIcons[n])}<span class="hide">${e(k)}</span></dt><dd>${e(v)}</dd>`)}</dl></section>
+${summary(g.summary, g.meta.map((m, n) => [g.metaIcons[n], ...m]))}
 <div class="case-body">
-  <nav class="toc" aria-label="${e(ui.toc)}">${['rules', 'screens', 'making', 'download'].map((id) => `<a href="#${id}">${e(ui[id])}</a>`).join('')}</nav>
+  ${toc(['rules', g.reflect.length && 'reflect', 'screens', 'making', 'download'].filter(Boolean).map((id) => [id, ui[id]]))}
   <div class="detail">
     <section id="rules"><h2>${e(ui.rules)}</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>${e(ui.rule)}</dt><dd>${e(rule)}</dd></div><div class="result"><dt>${e(ui.result)}</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
-    <section id="screens"><h2>${e(ui.screens)}</h2><div class="shots">${each(g.screens, ([f, alt, cap]) => `<figure><a class="zoom" href="${up}assets/${g.id}/${f}" aria-label="${e(fill(ui.zoom, alt))}"><img src="${up}assets/${g.id}/${f}" alt="${e(alt)}" width="1280" height="720" loading="lazy"></a><figcaption>${e(cap)}</figcaption></figure>`)}</div></section>
+    ${g.reflect.length ? `<section id="reflect"><h2>${e(ui.reflect)}</h2><div class="reflect">${each(g.reflect, ([t, text]) => `<article><h3>${e(t)}</h3><p>${e(text)}</p></article>`)}</div></section>` : ''}
+    <section id="screens"><h2>${e(ui.screens)}</h2>${!g.video ? '' : isWire(g.video) ? wireBox(g.video) : `<video src="${up}${g.video}" poster="${up}assets/${g.id}/${g.poster}" controls muted playsinline preload="none" width="1280" height="720" aria-label="${e(g.title)} ${e(ui.video)}"></video>`}<div class="shots">${each(g.screens.map(([f, ...rest]) => [`assets/${g.id}/${f}`, ...rest]), figure(up))}</div></section>
     <section id="making"><h2>${e(ui.making)}</h2>${facts(g.making)}</section>
     <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download ${named(fill(ui.zip, zip))}>${icon('download')}zip ${zip}MB</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
   </div>
 </div>
-<section class="next"><h2>${e(ui.next)}</h2><div class="cards">${card(up, home)(next)}</div></section>
-<dialog class="viewer" aria-label="${e(ui.viewer)}"><button class="btn" type="button" ${named(ui.close)}>${icon('close')}</button><div class="pan"><img alt=""></div><p></p></dialog>`,
+${caseEnd(up, home, next)}`,
     });
   });
+
+  // 게임이 아닌 프로젝트의 상세 페이지: items에 id가 있으면 만든다
+  const all = kinds.flatMap((k) => k.works);
+  kinds.filter((k) => k.id !== 'games').forEach((k) => k.works.filter((w) => w.id).forEach((w) => page(`works/${w.id}/index.html`, {
+    title: `${w.title} · ${profile.name}`, desc: w.sub, image: w.share || (isWire(w.image) ? 'assets/banner.png' : w.image), script: 'reader.js',
+    body: (up, home) => `${caseTitle(k.id, w)}
+${summary(w.summary, w.meta)}
+${fileActions(up, w.file, ui.viewFile)}
+<div class="case-body">
+  ${toc(w.sections.map((s) => [s.id, s.title]))}
+  <div class="detail">${each(w.sections, (s) => `<section id="${s.id}"><h2>${e(s.title)}</h2><div class="prose">${each(s.text, (t) => `<p>${e(t)}</p>`)}</div>${s.images?.length ? `<div class="shots">${each(s.images, figure(up))}</div>` : ''}</section>`)}</div>
+</div>
+${caseEnd(up, home, all[(all.indexOf(w) + 1) % all.length])}`,
+  })));
+
+  // 잘못된 주소: 언어를 알 수 없어 한 장에 두 언어를 함께 적는다
+  if (lang === 'ko') {
+    page('404.html', { title: `404 · ${profile.name}`, desc: ui.lost, image: 'assets/banner.png', lost: true,
+      body: (up, home) => `<section class="lost"><img src="${up}${asset('mascot.webp')}" alt="" width="876" height="930"><div><h1>${e(ui.lost)}</h1><p lang="en">This page does not exist.</p><div class="actions"><a class="btn" href="${home}index.html">${e(ui.toHome)}</a><a class="btn line" href="${wire ? '#' : `${home}en/index.html`}" lang="en">Home in English</a></div></div></section>`,
+    });
+  }
+
+  if (wire) {
+    page('plan.html', { title: '와이어프레임', desc: '와이어프레임', image: 'assets/banner.png',
+      body: () => `<div class="title"><h1>와이어프레임</h1><p>점선 칸은 자료가 들어갈 자리입니다. 공개 사이트에는 자료를 넣은 항목만 나옵니다.</p></div>
+<ol class="plan">${each(wire.plan, ([name, link, what, need]) => `<li><h2><a href="${link}">${e(name)}</a></h2><p>${e(what)}</p><p class="sub">필요한 자료: ${e(need)}</p></li>`)}</ol>
+<section id="share"><h2>링크 공유용 그림 구성 (1200×630)</h2><div class="shares">${each([['메인', `${profile.name} / ${profile.role}`, '마스코트'], ...games.map((g) => [g.title, `${g.title} / ${g.sub}`, '게임 표지']), ['기획 문서', '[문서 제목] / [한 줄 설명]', '문서 대표 그림']], ([where, text, art]) => `<figure><div class="share"><div>${e(text)}</div><div>${e(art)}</div></div><figcaption>${e(where)}</figcaption></figure>`)}</div></section>`,
+    });
+  }
 }

@@ -232,6 +232,15 @@ figcaption { padding-top: 10px; color: var(--lilac); font-size: 16px; }
 .next .card { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; }
 .next .card > div { padding: 0; }
 .pan { overflow-x: auto; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.title .actions { margin-top: 20px; }
+/* 의도와 회고 */
+.reflect { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.reflect article { padding: 22px 26px; background: var(--card); }
+.reflect h3 { margin-bottom: 8px; color: var(--green); }
+/* 404 */
+.lost { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: center; gap: 5vw; padding-top: 48px; }
+.lost p { margin: 8px 0 24px; color: var(--lilac); }
 .viewer { width: min(1280px, 94vw); max-width: none; max-height: 96vh; padding: 16px; border: 1px solid var(--purple); border-radius: 10px; background: var(--side); color: var(--text); }
 .viewer::backdrop { background: rgb(0 0 0 / .85); }
 .viewer .btn { display: flex; margin: 0 0 12px auto; padding: 12px; }
@@ -264,6 +273,8 @@ figcaption { padding-top: 10px; color: var(--lilac); font-size: 16px; }
   .btn { flex: initial; }
   .top nav { gap: 16px; }
   .top nav a { font-size: 15.5px; }
+  .lost { grid-template-columns: minmax(0, 1fr); }
+  .lost img { width: 180px; }
   .brief, .split, .history li, .summary, .rules article { grid-template-columns: minmax(0, 1fr); }
   .brief { gap: 14px; }
   .brief ol { gap: 14px; }
