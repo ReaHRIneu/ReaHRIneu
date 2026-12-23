@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { icon } from './icons.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (name) => JSON.parse(fs.readFileSync(path.join(root, 'content', name), 'utf8'));
@@ -10,6 +11,12 @@ const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;
 const each = (list, fn) => list.map((x, i) => fn(x, i)).join('\n');
 const fill = (text, value) => text.replace('{}', value);
 const facts = (rows) => `<dl class="facts">${each(rows, ([k, v]) => `<dt>${e(k)}</dt><dd>${e(v)}</dd>`)}</dl>`;
+// 아이콘만 보이는 곳도 이름은 남긴다: 화면 낭독기와 마우스 도움말이 읽는다
+const named = (text) => `aria-label="${e(text)}" title="${e(text)}"`;
+const contactIcon = (url) => url.startsWith('mailto:') ? 'mail' : url.includes('itch.io') ? 'gamepad' : url.includes('github.com') ? 'github' : 'link';
+const kindIcon = { games: 'gamepad', docs: 'document', etc: 'tool' };
+const keyIcon = { Escape: 'pause', look: 'eye', Enter: 'check', KeyQ: 'turnLeft', KeyE: 'turnRight', KeyF: 'flip', 'ControlLeft+KeyZ': 'undo' };
+const controlIcon = { '방향키': 'arrows', 'Arrow keys': 'arrows', '마우스': 'mouse', Mouse: 'mouse' };
 const dirSize = (dir) => fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
 // 파일 내용이 바뀌면 주소도 바뀐다: 브라우저가 이전 스타일을 새 페이지에 섞어 쓰지 않게 한다
 const asset = (name) => `assets/${name}?v=${crypto.createHash('sha256').update(/\.(css|js)$/.test(name) ? fs.readFileSync(path.join(root, 'assets', name), 'utf8').replace(/\r/g, '') : fs.readFileSync(path.join(root, 'assets', name))).digest('hex').slice(0, 8)}`;
@@ -81,22 +88,22 @@ ${script ? `<script src="${up}${asset(script)}" defer></script>` : ''}
   <a class="brand" href="${home}index.html"><img src="${up}${asset('logo.png')}" alt="" width="44" height="44"><span>${e(profile.name)}</span></a>
   <nav aria-label="${e(ui.categories)}">${each(site.categories, (c) => `<a href="${home}${c.page}"${file.startsWith('works/') && c.page.startsWith('works/') ? ` aria-current="${here(c.page) ? 'page' : 'true'}"` : here(c.page)}>${e(c.name)}</a>`)}
   <a href="#contact">${e(ui.contact)}</a>
-  <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></nav>
+  <a class="lang" href="${up}${other.dir}${file}" lang="${other.lang}" hreflang="${other.lang}" ${named(other.name)}>${icon('globe')}<span aria-hidden="true">${other.lang === 'en' ? 'EN' : 'KO'}</span></a></nav>
 </header>
 <main id="main">
 ${body(up, home)}
 </main>
 <footer class="site-foot" id="contact">
-  <h2>${e(ui.contact)}</h2>
-  <div>${each(site.contact, ([n, u]) => `<a href="${u}">${e(n)}</a>`)}
-  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me">${e(n)}</a>` : `<span class="soon">${e(ui.social)} (${e(ui.soon)})</span>`)}</div>
+  <h2 ${named(ui.contact)}>${icon('star')}${icon('star')}${icon('star')}</h2>
+  <div>${each(site.contact, ([n, u]) => u.startsWith('mailto:') ? `<a href="${u}">${icon('mail')}${e(n)}</a>` : `<a href="${u}" ${named(n)}>${icon(contactIcon(u))}</a>`)}
+  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me" ${named(n)}>${icon('link')}</a>` : `<span class="soon" role="img" ${named(`${ui.social} (${ui.soon})`)}>${icon('link')}</span>`)}</div>
 </footer>
 </body>
 </html>
 `;
     // 영문 페이지에 번역하지 않은 문구가 남으면 멈춘다(언어 전환 링크는 제외)
     if (html.includes('undefined')) throw new Error(`내용이 빠졌습니다(${file}): ${html.match(/.*undefined.*/)[0].trim()}`);
-    const left = lang === 'en' && html.replace(other.name, '').match(/.*[가-힣].*/);
+    const left = lang === 'en' && html.replaceAll(other.name, '').match(/.*[가-힣].*/);
     if (left) throw new Error(`영문 번역이 빠졌습니다(${file}): ${left[0].trim()}`);
     const out = path.join(root, dir, file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -118,15 +125,15 @@ ${body(up, home)}
     script: 'slides.js',
     body: (up, home) => `<section class="intro" aria-label="${e(ui.introLabel)}">
   <div class="track">${each(site.intro, (s, i) => `<article class="slide"><div class="slide-text">${i ? `<h2>${e(s.title)}</h2>` : `<h1>${e(s.title)}</h1>`}<p>${e(s.text)}</p><a class="btn" href="${home}${s.link}">${e(s.button)}</a></div>${art[s.id](up)}</article>`)}</div>
-  <div class="slide-bar" hidden>${each(site.intro, (s, i) => `<button type="button" data-slide="${i}">${e(s.tab)}</button>`)}<button class="toggle" type="button" data-pause="${e(ui.pause)}" data-play="${e(ui.resumeSlides)}">${e(ui.pause)}</button></div>
+  <div class="slide-bar" hidden>${each(site.intro, (s, i) => `<button type="button" data-slide="${i}" ${named(s.tab)}>${icon('star')}</button>`)}<button class="toggle" type="button" data-pause="${e(ui.pause)}" data-play="${e(ui.resumeSlides)}" ${named(ui.pause)}>${icon('pause')}${icon('play')}</button></div>
 </section>
 <section class="brief">
   <h2>${e(ui.history)}</h2>
   <ol>${each(site.history, (h) => `<li><b>${e(h.what)}</b><span>${e(h.detail)}</span><span>${e(h.when)}</span></li>`)}</ol>
-  <a class="text-link" href="${home}about/index.html">${e(ui.moreAbout)}</a>
+  <a class="more" href="${home}about/index.html" ${named(ui.moreAbout)}>${icon('arrow')}</a>
 </section>
 <section>
-  <div class="head"><h2>${e(ui.works)}</h2><a class="text-link" href="${home}works/index.html">${e(ui.allWorks)}</a></div>
+  <div class="head"><h2>${e(ui.works)}</h2><a class="more" href="${home}works/index.html" ${named(ui.allWorks)}>${icon('arrow')}</a></div>
   <div class="cards">${each(kinds.flatMap((k) => k.works.slice(0, 2)), card(up, home))}</div>
 </section>`,
   });
@@ -140,15 +147,15 @@ ${body(up, home)}
 
   page('works/index.html', {
     title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: 'assets/banner.png',
-    body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1><p>${e(ui.worksDesc)}</p></div>
+    body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1></div>
 ${each(kinds, (k) => `<section class="split" id="${k.id}">
-  <div><h2>${e(k.name)}</h2><p class="sub">${e(k.desc)}</p></div>
-  ${k.works.length ? `<div class="cards">${each(k.works, card(up, home))}</div>` : `<p class="soon">${e(ui.preparing)}</p>`}
+  <h2 class="kind">${icon(kindIcon[k.id])}${e(k.name)}</h2>
+  ${k.works.length ? `<div class="cards">${each(k.works, card(up, home))}</div>` : `<div class="empty" role="img" ${named(ui.preparing)}></div>`}
 </section>`)}`,
   });
 
   // 휴대폰 조작 버튼: player.js가 키 입력으로 바꿔 게임에 보낸다
-  const key = ([label, code]) => `<button type="button" data-key="${code}"${code === 'look' ? ' aria-pressed="false"' : ''}>${e(label)}</button>`;
+  const key = ([label, code]) => `<button type="button" data-key="${code}"${code === 'look' ? ' aria-pressed="false"' : ''}${keyIcon[code] ? ` ${named(label)}>${icon(keyIcon[code])}` : `>${e(label)}`}</button>`;
   const arrow = (name, code, turn) => `<button type="button" data-key="${code}" class="${name}" aria-label="${e(ui[name])}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" transform="rotate(${turn} 12 12)" d="M12 5l8 13H4z"/></svg></button>`;
   const dpad = () => `<div class="dpad">${arrow('up', 'ArrowUp', 0)}${arrow('left', 'ArrowLeft', 270)}${arrow('right', 'ArrowRight', 90)}${arrow('down', 'ArrowDown', 180)}</div>`;
 
@@ -160,36 +167,36 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
     page(`works/${g.id}/index.html`, {
       title: `${g.title} · ${profile.name}`, desc: ui.caseDesc.replace('{sub}', g.sub).replace('{event}', g.event), image: `assets/${g.id}/${g.cover}`, script: 'player.js',
       body: (up, home) => `<div class="title">
-  <nav class="crumb" aria-label="${e(ui.crumb)}"><a href="../index.html">${e(ui.works)}</a><span aria-hidden="true">/</span><a href="../index.html#games">${e(kinds[0].name)}</a></nav>
+  <nav class="crumb" aria-label="${e(ui.crumb)}"><a class="more" href="../index.html#games" ${named(ui.allWorks)}>${icon('back')}</a></nav>
   <h1>${e(g.title)}</h1><p>${e(g.sub)}</p>
 </div>
 <section class="player" id="play" aria-label="${e(g.title)}">
   <div class="screen" data-src="${up}works/${g.id}/play/index.html" data-title="${e(fill(ui.frame, g.title))}">
     <img src="${up}assets/${g.id}/${g.poster}" alt="" width="1280" height="720">
-    <div class="start-box"><button class="btn start" type="button">${e(ui.start)}</button><p>${e(fill(ui.load, load))}</p></div>
+    <div class="start-box"><button class="btn start" type="button" ${named(ui.start)}>${icon('play')}</button><p ${named(fill(ui.load, load))}>${icon('download')}${load}MB</p></div>
   </div>
-  <div class="pad pad-left"><button class="exit" type="button">${e(ui.exit)}</button>${g.pad.left.length ? `<div class="pad-row">${g.pad.left.map(key).join('')}</div>` : ''}${g.pad.dpad ? dpad() : ''}</div>
+  <div class="pad pad-left"><button class="exit" type="button" ${named(ui.exit)}>${icon('close')}</button>${g.pad.left.length ? `<div class="pad-row">${g.pad.left.map(key).join('')}</div>` : ''}${g.pad.dpad ? dpad() : ''}</div>
   <div class="pad pad-right">${g.pad.right.map(key).join('')}</div>
-  <p class="turn">${e(ui.turn)}</p>
+  <p class="turn" role="img" ${named(ui.turn)}>${icon('rotatePhone')}</p>
   <p class="touch">${e(g.touch)} ${e(ui.turn)}</p>
   <div class="bar">
-    <dl class="keys">${each(g.controls, ([k, v]) => `<div><dt><kbd>${e(k)}</kbd></dt><dd>${e(v)}</dd></div>`)}</dl>
-    <button class="btn line full" type="button" data-touch="${e(ui.resume)}" hidden>${e(ui.full)}</button>
+    <dl class="keys">${each(g.controls, ([k, v]) => `<div><dt><kbd${controlIcon[k] ? ` role="img" ${named(k)}>${icon(controlIcon[k])}` : `>${e(k)}`}</kbd></dt><dd>${e(v)}</dd></div>`)}</dl>
+    <button class="btn line full" type="button" data-touch="${e(ui.resume)}" ${named(ui.full)} hidden>${icon('expand')}${icon('play')}</button>
   </div>
   <p class="note">${e(g.note)}</p>
 </section>
-<section class="summary" aria-label="${e(ui.summary)}"><div>${each(g.summary, (t) => `<p>${e(t)}</p>`)}</div>${facts(g.meta)}</section>
+<section class="summary" aria-label="${e(ui.summary)}"><div>${each(g.summary, (t) => `<p>${e(t)}</p>`)}</div><dl class="facts">${each(g.meta, ([k, v], n) => `<dt ${named(k)}>${icon(g.metaIcons[n])}<span class="hide">${e(k)}</span></dt><dd>${e(v)}</dd>`)}</dl></section>
 <div class="case-body">
   <nav class="toc" aria-label="${e(ui.toc)}">${['rules', 'screens', 'making', 'download'].map((id) => `<a href="#${id}">${e(ui[id])}</a>`).join('')}</nav>
   <div class="detail">
     <section id="rules"><h2>${e(ui.rules)}</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>${e(ui.rule)}</dt><dd>${e(rule)}</dd></div><div class="result"><dt>${e(ui.result)}</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
     <section id="screens"><h2>${e(ui.screens)}</h2><div class="shots">${each(g.screens, ([f, alt, cap]) => `<figure><a class="zoom" href="${up}assets/${g.id}/${f}" aria-label="${e(fill(ui.zoom, alt))}"><img src="${up}assets/${g.id}/${f}" alt="${e(alt)}" width="1280" height="720" loading="lazy"></a><figcaption>${e(cap)}</figcaption></figure>`)}</div></section>
     <section id="making"><h2>${e(ui.making)}</h2>${facts(g.making)}</section>
-    <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download>${e(fill(ui.zip, zip))}</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
+    <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download ${named(fill(ui.zip, zip))}>${icon('download')}zip ${zip}MB</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
   </div>
 </div>
 <section class="next"><h2>${e(ui.next)}</h2><div class="cards">${card(up, home)(next)}</div></section>
-<dialog class="viewer" aria-label="${e(ui.viewer)}"><button class="btn" type="button">${e(ui.close)}</button><div class="pan"><img alt=""></div><p></p></dialog>`,
+<dialog class="viewer" aria-label="${e(ui.viewer)}"><button class="btn" type="button" ${named(ui.close)}>${icon('close')}</button><div class="pan"><img alt=""></div><p></p></dialog>`,
     });
   });
 }

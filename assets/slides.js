@@ -18,7 +18,7 @@ const show = (i) => {
   slides.forEach((s, n) => { s.inert = n !== i; });
 };
 const go = (i) => track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still ? 'instant' : 'smooth' });
-const play = (on) => { playing = on; last = Date.now(); toggle.textContent = on ? toggle.dataset.pause : toggle.dataset.play; };
+const play = (on) => { playing = on; last = Date.now(); toggle.title = on ? toggle.dataset.pause : toggle.dataset.play; toggle.setAttribute('aria-label', toggle.title); toggle.classList.toggle('paused', !on); };
 
 tabs.forEach((t, i) => t.addEventListener('click', () => { play(false); go(i); }));
 toggle.addEventListener('click', () => play(!playing));

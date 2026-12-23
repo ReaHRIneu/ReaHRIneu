@@ -80,6 +80,7 @@
       "tools": "Unity 6, C#",
       "poster": "screenshot-blueprint.png",
       "note": "키보드 전용 게임입니다. 키가 반응하지 않으면 게임 화면을 한 번 누르세요.",
+      "metaIcons": ["person", "trophy", "layers", "globe"],
       "meta": [
         [
           "제작",
@@ -216,6 +217,7 @@
       "tools": "Unity 6, C#",
       "poster": "screenshot-companions.jpg",
       "note": "마우스로 플레이합니다. 한 판은 15–25분 정도입니다.",
+      "metaIcons": ["person", "trophy", "clock", "globe"],
       "meta": [
         [
           "제작",
@@ -393,7 +395,7 @@
     "making": "제작 방식",
     "download": "파일 받기",
     "zip": "웹 빌드 파일 받기 (zip, {}MB)",
-    "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.",
+    "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 재생 단추를 누르세요.",
     "next": "다른 작업물",
     "moreAbout": "소개 자세히 보기",
     "preparing": "준비 중",
