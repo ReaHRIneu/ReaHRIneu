@@ -341,7 +341,7 @@
       }
     }
   ],
-  "_kinds": "프로젝트 분류. items에 자료를 넣으면 목록과 프로젝트 페이지에 나타나고, 비어 있으면 프로젝트 페이지에 「준비 중」으로 표시한다. 메인에는 분류마다 앞의 2개만 나온다. items 형식: title, sub, image, alt, href, linkText",
+  "_kinds": "프로젝트 분류. items에 자료를 넣으면 목록과 프로젝트 페이지에 나타나고, 비어 있으면 프로젝트 페이지에 「준비 중」으로 표시한다. 메인에는 분류마다 앞의 4개만 나온다. items 형식: title, sub, image, alt, href, linkText",
   "kinds": [
     {
       "id": "games",
@@ -401,6 +401,9 @@
     "zip": "웹 빌드 파일 받기 (zip, {}MB)",
     "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 재생 단추를 누르세요.",
     "next": "다른 프로젝트",
+    "before": "이전",
+    "after": "다음",
+    "pages": "쪽 번호",
     "moreHistory": "이력 자세히 보기",
     "preparing": "준비 중",
     "introLabel": "사이트 소개",

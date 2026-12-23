@@ -80,7 +80,7 @@ function build(lang, site) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="${up}${asset('site.css')}">
-${script ? `<script src="${up}${asset(script)}" defer></script>` : ''}
+${each([script ?? []].flat(), (f) => `<script src="${up}${asset(f)}" defer></script>`)}
 </head>
 <body>
 <a class="skip" href="#main">${e(ui.skip)}</a>
@@ -118,10 +118,15 @@ ${body(up, home)}
     site: (up) => `<div class="art-games">${each(games, (g) => `<img src="${up}assets/${g.id}/${g.cover}" alt="${e(g.title)}" width="630" height="500">`)}</div>`,
   };
 
+  // 한 분류에 자료가 한 쪽 분량을 넘으면 쪽 번호가 생긴다
+  const pageSize = 6;
+  const pager = (k) => k.works.length <= pageSize ? '' : `<nav class="pager" aria-label="${e(k.name)} ${e(ui.pages)}" data-size="${pageSize}" hidden><button class="turn-page" type="button" ${named(ui.before)}>${icon('before')}</button>${
+    Array.from({ length: Math.ceil(k.works.length / pageSize) }, (_, i) => `<button type="button" data-page="${i + 1}">${i + 1}</button>`).join('')}<button class="turn-page" type="button" ${named(ui.after)}>${icon('after')}</button></nav>`;
+
   // 메인: 브랜딩 → 짧은 소개와 이력 → 작업물 요약. 자세한 내용은 각 페이지에 둔다
   page('index.html', {
     title: `${profile.name} · ${profile.role}`, desc: `${profile.tagline}. ${profile.about[0]}`, image: 'assets/banner.png',
-    script: 'slides.js',
+    script: ['slides.js', 'cards.js'],
     body: (up, home) => `<section class="intro" aria-label="${e(ui.introLabel)}">
   <div class="track">${each(site.intro, (s, i) => `<article class="slide"><div class="slide-text">${i ? `<h2>${e(s.title)}</h2>` : `<h1>${e(s.title)}</h1>`}<p>${e(s.text)}</p><a class="btn" href="${home}${s.link}">${e(s.button)}</a></div>${art[s.id](up)}</article>`)}</div>
   <div class="slide-bar" hidden>${each(site.intro, (s, i) => `<button type="button" data-slide="${i}" ${named(s.tab)}>${icon('star')}</button>`)}<button class="toggle" type="button" data-pause="${e(ui.pause)}" data-play="${e(ui.resumeSlides)}" ${named(ui.pause)}>${icon('pause')}${icon('play')}</button></div>
@@ -133,7 +138,8 @@ ${body(up, home)}
 </section>
 <section>
   <div class="head"><h2>${e(ui.works)}</h2><a class="more" href="${home}works/index.html" ${named(ui.allWorks)}>${icon('arrow')}</a></div>
-  <div class="cards">${each(kinds.flatMap((k) => k.works.slice(0, 2)), card(up, home))}</div>
+  <div class="cards rail">${each(kinds.flatMap((k) => k.works.slice(0, 4)), card(up, home))}</div>
+  <div class="rail-bar" hidden><button type="button" ${named(ui.before)}>${icon('before')}</button><span aria-live="polite"></span><button type="button" ${named(ui.after)}>${icon('after')}</button></div>
 </section>`,
   });
 
@@ -150,11 +156,11 @@ ${body(up, home)}
   });
 
   page('works/index.html', {
-    title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: 'assets/banner.png',
+    title: `${ui.works} · ${profile.name}`, desc: ui.worksDesc, image: 'assets/banner.png', script: 'cards.js',
     body: (up, home) => `<div class="title"><h1>${e(ui.works)}</h1></div>
 ${each(kinds, (k) => `<section class="split" id="${k.id}">
   <h2 class="kind">${icon(kindIcon[k.id])}${e(k.name)}</h2>
-  ${k.works.length ? `<div class="cards">${each(k.works, card(up, home))}</div>` : `<div class="empty" role="img" ${named(ui.preparing)}></div>`}
+  ${k.works.length ? `<div><div class="cards">${each(k.works, card(up, home))}</div>${pager(k)}</div>` : `<div class="empty" role="img" ${named(ui.preparing)}></div>`}
 </section>`)}`,
   });
 
