@@ -62,7 +62,7 @@ function build(lang, site) {
   const other = lang === 'en' ? { lang: 'ko', dir: '', name: '한국어' } : { lang: 'en', dir: 'en/', name: 'English' };
   // 분류마다 작업물을 같은 형식으로 맞춘다: 게임은 상세 페이지로, 나머지는 적어 둔 주소로 연결한다
   const kinds = site.kinds.map((k) => ({ ...k, works: k.id === 'games'
-    ? games.map((g) => ({ title: g.title, sub: g.sub, label: g.genre, image: `assets/${g.id}/${g.cover}`, link: (up, home) => `${home}works/${g.id}/index.html` }))
+    ? games.map((g) => ({ title: g.title, sub: g.sub, label: `${g.genre} · ${g.stage}`, image: `assets/${g.id}/${g.cover}`, link: (up, home) => `${home}works/${g.id}/index.html` }))
     : k.items.map((w) => ({ ...w, label: k.name, link: (up, home) => w.id ? `${home}works/${w.id}/index.html` : up + w.href })) }));
   const card = (up, home) => (w) => `<article class="card">${picture(up, w.image, 'alt="" width="630" height="500" loading="lazy"')}<div><p class="label">${e(w.label)}</p><h3><a href="${w.link(up, home)}">${e(w.title)}</a></h3><p class="sub">${e(w.sub)}</p></div></article>`;
 
@@ -170,7 +170,7 @@ ${body(up, home)}
 <section class="brief">
   <h2>${e(ui.history)}</h2>
   <ol>${each(site.history, (h) => `<li><b>${e(h.what)}</b><span>${e(h.detail)}</span><span>${e(h.when)}</span></li>`)}</ol>
-  <a class="more" href="${home}history/index.html" ${named(ui.moreHistory)}>${icon('arrow')}</a>
+  <a class="more" href="${home}about/index.html#history" ${named(ui.moreHistory)}>${icon('arrow')}</a>
 </section>
 <section>
   <div class="head"><h2>${e(ui.works)}</h2><a class="more" href="${home}works/index.html" ${named(ui.allWorks)}>${icon('arrow')}</a></div>
@@ -179,16 +179,18 @@ ${body(up, home)}
 </section>`,
   });
 
+  // 소개와 이력은 한 페이지: 마스코트와 소개글 → 플레이 화면이 붙은 이력
   page('about/index.html', {
     title: `${ui.about} · ${profile.name}`, desc: `${profile.role}. ${profile.about[0]}`, image: `assets/share/home-${lang}.jpg`,
-    body: () => `<div class="title"><h1>${e(ui.about)}</h1></div>
-<section class="split"><h2>${e(profile.role)}</h2><div class="prose">${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}</div></section>`,
-  });
-
-  page('history/index.html', {
-    title: `${ui.history} · ${profile.name}`, desc: site.history.map((h) => `${h.what}: ${h.detail}`).join('. '), image: `assets/share/home-${lang}.jpg`,
-    body: (up) => `<div class="title"><h1>${e(ui.history)}</h1>${fileActions(up, profile.cv, ui.cv)}</div>
-<ol class="history">${each(site.history, (h) => `<li><span>${e(h.when)}</span><div><h2>${e(h.what)}</h2><p class="sub">${e(h.detail)}</p></div></li>`)}</ol>`,
+    body: (up, home) => `<section class="hello">
+  <div class="prose"><p class="label">${e(profile.name)}</p><h1>${e(profile.role)}</h1>${each(profile.about, (t) => `<p>${e(t)}</p>`)}${facts(profile.facts)}${fileActions(up, profile.cv, ui.cv)}</div>
+  <img class="mascot" src="${up}${asset('mascot.webp')}" alt="${e(ui.mascot)}" width="876" height="930">
+</section>
+<section id="history"><h2>${e(ui.history)}</h2>
+<ol class="timeline">${each(site.history, (h) => {
+      const g = games.find((x) => x.id === h.id);
+      return `<li>${icon('star')}${g ? `<img src="${up}assets/${g.id}/play.jpg" alt="" width="1280" height="720" loading="lazy">` : ''}<div><p class="label">${e(h.when)}</p><h3>${g ? `<a href="${home}works/${g.id}/index.html">${e(h.what)}</a>` : e(h.what)}</h3><p class="sub">${e(h.detail)}</p></div></li>`;
+    })}</ol></section>`,
   });
 
   page('works/index.html', {
@@ -228,13 +230,13 @@ ${each(kinds, (k) => `<section class="split" id="${k.id}">
   </div>
   <p class="note">${e(g.note)}</p>
 </section>
-${summary(g.summary, g.meta.map((m, n) => [g.metaIcons[n], ...m]))}
+${summary(g.summary, [...g.meta.map((m, n) => [g.metaIcons[n], ...m]), ['tool', ui.stage, g.stage]])}
 <div class="case-body">
   ${toc(['rules', g.reflect.length && 'reflect', 'screens', 'making', 'download'].filter(Boolean).map((id) => [id, ui[id]]))}
   <div class="detail">
     <section id="rules"><h2>${e(ui.rules)}</h2><div class="rules">${each(g.rules, ([t, rule, playing]) => `<article><h3>${e(t)}</h3><dl><div><dt>${e(ui.rule)}</dt><dd>${e(rule)}</dd></div><div class="result"><dt>${e(ui.result)}</dt><dd>${e(playing)}</dd></div></dl></article>`)}</div></section>
     ${g.reflect.length ? `<section id="reflect"><h2>${e(ui.reflect)}</h2><div class="reflect">${each(g.reflect, ([t, text]) => `<article><h3>${e(t)}</h3><p>${e(text)}</p></article>`)}</div></section>` : ''}
-    <section id="screens"><h2>${e(ui.screens)}</h2>${!g.video ? '' : isWire(g.video) ? wireBox(g.video) : `<video src="${up}${g.video}" poster="${up}${g.video.replace(/mp4$/, 'jpg')}" controls muted playsinline preload="none" width="1280" height="720" aria-label="${e(g.title)} ${e(ui.video)}"></video>`}<div class="shots">${each(g.screens.map(([f, ...rest]) => [`assets/${g.id}/${f}`, ...rest]), figure(up))}</div></section>
+    <section id="screens"><h2>${e(ui.screens)}</h2><div class="shots${g.video ? ' with-video' : ''}">${!g.video ? '' : isWire(g.video) ? wireBox(g.video) : `<video src="${up}${g.video}" poster="${up}${g.video.replace(/mp4$/, 'jpg')}" controls muted playsinline preload="none" width="1280" height="720" aria-label="${e(g.title)} ${e(ui.video)}"></video>`}${each(g.screens.map(([f, ...rest]) => [`assets/${g.id}/${f}`, ...rest]), figure(up))}</div></section>
     <section id="making"><h2>${e(ui.making)}</h2>${facts(g.making)}</section>
     <section id="download"><h2>${e(ui.download)}</h2><div class="actions"><a class="btn line" href="${up}works/${g.id}/${encodeURIComponent(g.build.zip)}" download ${named(fill(ui.zip, zip))}>${icon('download')}zip ${zip}MB</a><span class="note">${e(fill(ui.build, g.build.label))}</span></div><p class="note">${e(ui.zipNote)}</p></section>
   </div>

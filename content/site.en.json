@@ -8,10 +8,6 @@
     {
       "name": "Projects",
       "page": "works/index.html"
-    },
-    {
-      "name": "History",
-      "page": "history/index.html"
     }
   ],
   "profile": {
@@ -39,11 +35,13 @@
   ],
   "history": [
     {
+      "id": "shift-remote",
       "when": "Nov 2026",
       "what": "GitHub Game Off 2026",
       "detail": "Entered SHIFT//REMOTE, made solo"
     },
     {
+      "id": "samsara-of-seven-emotions",
       "when": "Nov 2026",
       "what": "Official Unity Game Jam 2026",
       "detail": "Entered Samsara of Seven Emotions, made solo"
@@ -73,6 +71,7 @@
     "email": "Email",
     "contact": "Contact",
     "about": "About",
+    "stage": "Stage",
     "history": "History",
     "works": "Projects",
     "allWorks": "See all projects",
@@ -132,6 +131,7 @@
       "sub": "A remote-hacking puzzle where you can't move your partner",
       "event": "GitHub Game Off 2026 (theme: SHIFT)",
       "genre": "Remote-hacking puzzle",
+      "stage": "Game jam prototype",
       "note": "Keyboard only. If the keys don't respond, click the game once.",
       "meta": [
         [
@@ -259,6 +259,7 @@
       "title": "Samsara of Seven Emotions",
       "sub": "The heart you carry decides your next life",
       "genre": "Roguelite strategy and puzzle",
+      "stage": "Game jam prototype",
       "note": "Played with the mouse. A run takes about 15–25 minutes.",
       "meta": [
         [

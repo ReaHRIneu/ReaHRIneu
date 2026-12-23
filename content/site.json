@@ -4,16 +4,12 @@
   "siteUrl": "https://reahrineu.github.io/ReaHRIneu/",
   "categories": [
     {
-      "name": "소개",
+      "name": "소개·이력",
       "page": "about/index.html"
     },
     {
       "name": "프로젝트",
       "page": "works/index.html"
-    },
-    {
-      "name": "이력",
-      "page": "history/index.html"
     }
   ],
   "profile": {
@@ -42,14 +38,16 @@
     { "id": "what", "tab": "하는 일", "title": "규칙과 수치로 플레이 경험을 설계합니다", "text": "기획 의도를 먼저 정하고, 그 의도가 실제 플레이에서 살아 있는지 직접 만들어 확인합니다.", "button": "설계 사례 보기", "link": "works/shift-remote/index.html#rules" },
     { "id": "site", "tab": "이 페이지", "title": "만든 게임을 이 페이지에서 바로 플레이합니다", "text": "게임마다 핵심 규칙과 제작 방식을 함께 정리했습니다.", "button": "프로젝트 보기", "link": "works/index.html" }
   ],
-  "_history": "공개 확인을 마친 이력만 적는다. 이 파일도 공개된다.",
+  "_history": "공개 확인을 마친 이력만 적는다. 이 파일도 공개된다. id가 게임의 id와 같으면 플레이 화면과 링크가 붙는다. 게임이 아닌 이력도 겹치지 않는 id를 적는다",
   "history": [
     {
+      "id": "shift-remote",
       "when": "2026.11",
       "what": "GitHub Game Off 2026",
       "detail": "SHIFT//REMOTE 출품, 1인 제작"
     },
     {
+      "id": "samsara-of-seven-emotions",
       "when": "2026.11",
       "what": "Official Unity Game Jam 2026",
       "detail": "칠정윤회 출품, 1인 제작"
@@ -88,6 +86,7 @@
       "note": "키보드 전용 게임입니다. 키가 반응하지 않으면 게임 화면을 한 번 누르세요.",
       "reflect": [],
       "video": "assets/shift-remote/play.mp4",
+      "stage": "게임잼 프로토타입",
       "metaIcons": ["person", "trophy", "layers", "globe"],
       "meta": [
         [
@@ -227,6 +226,7 @@
       "note": "마우스로 플레이합니다. 한 판은 15–25분 정도입니다.",
       "reflect": [],
       "video": "assets/samsara-of-seven-emotions/play.mp4",
+      "stage": "게임잼 프로토타입",
       "metaIcons": ["person", "trophy", "clock", "globe"],
       "meta": [
         [
@@ -373,7 +373,8 @@
     "categories": "카테고리",
     "email": "이메일",
     "contact": "연락처",
-    "about": "소개",
+    "about": "소개·이력",
+    "stage": "제작 단계",
     "history": "이력",
     "works": "프로젝트",
     "allWorks": "프로젝트 전체 보기",
