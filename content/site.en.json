@@ -3,7 +3,7 @@
   "categories": [
     {
       "name": "About",
-      "page": "index.html"
+      "page": "about/index.html"
     },
     {
       "name": "Works",
@@ -70,7 +70,7 @@
     "seeWorks": "See my works",
     "getInTouch": "Get in touch",
     "mascot": "Mascot in a purple hood holding a lantern",
-    "worksDesc": "Games you can play in the browser, with the design behind them.",
+    "worksDesc": "Games, the design behind them, and other work.",
     "play": "Play",
     "design": "Read the design",
     "crumb": "Breadcrumb",
@@ -96,7 +96,9 @@
     "download": "Download",
     "zip": "Download web build (zip, {} MB)",
     "zipNote": "Unzip it and open it through a web server to run it. To play right away, use Start game above.",
-    "next": "Next game",
+    "next": "More work",
+    "moreAbout": "More about me",
+    "preparing": "In preparation",
     "viewer": "Enlarged screenshot",
     "close": "Close",
     "caseDesc": "{sub}. Core rules and process behind this {event} entry.",

@@ -4,7 +4,7 @@
   "categories": [
     {
       "name": "소개",
-      "page": "index.html"
+      "page": "about/index.html"
     },
     {
       "name": "작업물",
@@ -69,7 +69,6 @@
       "title": "SHIFT//REMOTE",
       "sub": "조력자를 직접 움직일 수 없는 원격 해킹 퍼즐",
       "cover": "cover.png",
-      "wide": "screenshot-floor.png",
       "event": "GitHub Game Off 2026 (주제 SHIFT)",
       "genre": "원격 해킹 퍼즐",
       "tools": "Unity 6, C#",
@@ -206,11 +205,10 @@
       "title": "칠정윤회",
       "sub": "품은 마음이 다음 생을 정한다",
       "cover": "cover.jpg",
-      "wide": "screenshot-companions.jpg",
       "event": "Official Unity Game Jam 2026",
       "genre": "로그라이트 전략·퍼즐",
       "tools": "Unity 6, C#",
-      "poster": "screenshot-battle.jpg",
+      "poster": "screenshot-companions.jpg",
       "note": "마우스로 플레이합니다. 한 판은 15–25분 정도입니다.",
       "meta": [
         [
@@ -331,7 +329,7 @@
       }
     }
   ],
-  "_kinds": "작업물 분류. items에 자료를 넣으면 목록과 작업물 페이지에 나타나고, 비어 있으면 숨는다. items 형식: title, sub, image, alt, href, linkText",
+  "_kinds": "작업물 분류. items에 자료를 넣으면 목록과 작업물 페이지에 나타나고, 비어 있으면 작업물 페이지에 「준비 중」으로 표시한다. 메인에는 분류마다 앞의 2개만 나온다. items 형식: title, sub, image, alt, href, linkText",
   "kinds": [
     {
       "id": "games",
@@ -364,7 +362,7 @@
     "seeWorks": "작업물 보기",
     "getInTouch": "연락하기",
     "mascot": "등불을 든 보라색 두건 마스코트",
-    "worksDesc": "브라우저에서 바로 플레이할 수 있는 게임과 설계 내용.",
+    "worksDesc": "제작한 게임과 설계 내용, 그 밖의 작업물.",
     "play": "플레이하기",
     "design": "설계 내용",
     "crumb": "현재 위치",
@@ -390,7 +388,9 @@
     "download": "파일 받기",
     "zip": "웹 빌드 파일 받기 (zip, {}MB)",
     "zipNote": "압축을 푼 뒤 웹 서버에서 열어야 실행됩니다. 바로 해 보려면 위의 게임 시작을 누르세요.",
-    "next": "다음 게임",
+    "next": "다른 작업물",
+    "moreAbout": "소개 자세히 보기",
+    "preparing": "준비 중",
     "viewer": "화면 크게 보기",
     "close": "닫기",
     "caseDesc": "{sub}. {event} 출품작의 핵심 규칙과 제작 방식.",
