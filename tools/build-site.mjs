@@ -15,6 +15,7 @@ const facts = (rows) => `<dl class="facts">${each(rows, ([k, v]) => `<dt>${e(k)}
 // 아이콘만 보이는 곳도 이름은 남긴다: 화면 낭독기와 마우스 도움말이 읽는다
 const named = (text) => `aria-label="${e(text)}" title="${e(text)}"`;
 const contactIcon = (url) => url.startsWith('mailto:') ? 'mail' : url.includes('itch.io') ? 'gamepad' : url.includes('github.com') ? 'github' : 'link';
+const socialIcon = (url) => ({ 'www.youtube.com': 'youtube', 'x.com': 'x', 'www.instagram.com': 'instagram' })[new URL(url).hostname] ?? 'link';
 const kindIcon = { games: 'gamepad', docs: 'document', etc: 'tool' };
 const keyIcon = { Escape: 'pause', look: 'eye', Enter: 'check', KeyQ: 'turnLeft', KeyE: 'turnRight', KeyF: 'flip', 'ControlLeft+KeyZ': 'undo' };
 const controlIcon = { '방향키': 'arrows', 'Arrow keys': 'arrows', '마우스': 'mouse', Mouse: 'mouse' };
@@ -116,7 +117,7 @@ ${body(up, home)}
 <footer class="site-foot" id="contact">
   <h2 ${named(ui.contact)}>${icon('star')}${icon('star')}${icon('star')}</h2>
   <div>${each(site.contact, ([n, u]) => u.startsWith('mailto:') ? `<a href="${u}">${icon('mail')}${e(n)}</a>` : `<a href="${u}" ${named(n)}>${icon(contactIcon(u))}</a>`)}
-  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me" ${named(n)}>${icon('link')}</a>` : `<span class="soon" role="img" ${named(`${ui.social} (${ui.soon})`)}>${icon('link')}</span>`)}</div>
+  ${each(site.social, ([n, u]) => u ? `<a href="${u}" rel="me" ${named(n)}>${icon(socialIcon(u))}</a>` : `<span class="soon" role="img" ${named(`${ui.social} (${ui.soon})`)}>${icon('link')}</span>`)}</div>
 </footer>
 </body>
 </html>
